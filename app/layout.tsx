@@ -15,7 +15,8 @@ export const metadata: Metadata = {
     default: "Next.js Starter",
     template: "%s | Next.js Starter",
   },
-  description: "This is a Next.js starter template created by Rachit Bharadwaj.",
+  description:
+    "This is a Next.js starter template created by Rachit Bharadwaj.",
 };
 
 export default function RootLayout({
@@ -25,7 +26,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${outfit.className}`}>{children}</body>
+      <body
+        className={`${outfit.className} antialiased bg-black text-gray-100`}
+      >
+        {children}
+      </body>
     </html>
   );
 }
