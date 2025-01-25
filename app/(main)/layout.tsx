@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 
 // components
-import { BottomNavbar } from "@/components/common";
+import { BottomNavbar, Infobar } from "@/components/common";
 
 export default function MainLayout({
   children,
@@ -9,9 +9,12 @@ export default function MainLayout({
   children: ReactNode;
 }>) {
   return (
-    <>
+    <div>
+      <main className="flex p-3 flex-col gap-10 lg:h-screen lg:overflow-hidden lg:flex-row">
+        <Infobar />
+        {children}
+      </main>
       <BottomNavbar />
-      {children}
-    </>
+    </div>
   );
 }

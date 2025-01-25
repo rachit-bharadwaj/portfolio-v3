@@ -12,7 +12,7 @@ export default function BottomNavbar() {
 
   return (
     <nav className="fixed bottom-0 w-full p-1 lg:hidden">
-      <div className="bg-glass bg-primary p-3 rounded-lg border border-gray-700 flex items-center justify-evenly gap-3">
+      <div className="bg-glass bg-primary/10 p-3 rounded-lg border border-gray-700 flex items-center justify-evenly gap-3">
         {bottomNavItems.map(({ Icon, href, name }) => (
           <Link key={name} href={href}>
             <div
