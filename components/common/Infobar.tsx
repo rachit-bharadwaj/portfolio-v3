@@ -5,12 +5,12 @@ import Link from "next/link";
 
 export default function Infobar() {
   return (
-    <section className="bg-primary p-3 rounded-lg border-gray-700 border flex flex-col gap-7 w-fit lg:h-full">
+    <section className="bg-primary p-5 rounded-xl border-gray-700 border flex flex-col gap-7 w-fit lg:h-full">
       {/* upper row of objects */}
       <div className="flex items-center gap-5 lg:flex-col">
         <Link
           href="/"
-          className="bg-dark-100 rounded-lg p-5 w-44 aspect-square"
+          className="bg-dark-100 rounded-xl p-5 w-36 aspect-square"
         >
           <Image
             src={images.avatar}
@@ -23,7 +23,7 @@ export default function Infobar() {
 
         <div className="flex flex-col gap-2">
           <p className="text-4xl font-bold">Rachit Bharadwaj</p>
-          <span className="bg-purplish/10 text-purplish p-1.5 rounded-lg w-fit">
+          <span className="bg-purplish/10 text-purplish p-1.5 rounded-xl w-fit">
             Software Engineer
           </span>
         </div>
@@ -35,13 +35,15 @@ export default function Infobar() {
       <div className="flex flex-col gap-3">
         {contactInfo.map(({ label, value, Icon, href }) => (
           <div key={label} className="flex gap-5 items-center">
-            <div className="bg-purplish/10 p-2 rounded-lg">
+            <div className="bg-purplish/10 p-2 rounded-xl">
               {Icon && <Icon className="text-purplish" />}
             </div>
 
             <div>
               <p className="uppercase text-sm text-gray-500">{label}</p>
-              <Link href={href}>{value}</Link>
+              <Link target="_blank" href={href}>
+                {value}
+              </Link>
             </div>
           </div>
         ))}
@@ -55,7 +57,8 @@ export default function Infobar() {
           <Link
             key={href}
             href={href}
-            className="bg-dark-100 p-2 rounded-lg hover:scale-110 transition-all duration-300"
+            target="_blank"
+            className="bg-dark-100 p-2 rounded-xl hover:scale-110 transition-all duration-300"
           >
             {Icon && <Icon className="h-7 w-7" />}
           </Link>

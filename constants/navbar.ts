@@ -1,14 +1,9 @@
-import { BottomNavItem } from "@/types/navbar";
+import { NavItem } from "@/types/navbar";
 
 // icons
-import { Dock, File, MessageCircle, Podcast, User2 } from "lucide-react";
+import { Dock, File, MessageCircle, Podcast } from "lucide-react";
 
-export const bottomNavItems: BottomNavItem[] = [
-  {
-    name: "About",
-    href: "/about",
-    Icon: User2,
-  },
+export const navItems: NavItem[] = [
   {
     name: "Resume",
     href: "/resume",
