@@ -6,16 +6,9 @@ import { AnimatedTooltip } from "@/components/ui";
 
 import { ProjectsProps } from "@/types/portfolio";
 
-import { IoLogoGithub } from "react-icons/io5";
-import {
-  ArrowRight,
-  ExternalLink,
-  Link2,
-  Link2Off,
-  LinkIcon,
-} from "lucide-react";
-import { FaExternalLinkAlt } from "react-icons/fa";
+// icons
 import { HiExternalLink } from "react-icons/hi";
+import { IoLogoGithub } from "react-icons/io5";
 
 export default function ProjectCard({
   category,
@@ -41,7 +34,7 @@ export default function ProjectCard({
 
       <p className="text-sm text-gray-300">{description}</p>
 
-      <div>
+      <div className="flex justify-center">
         <Image
           src={image}
           alt={title}

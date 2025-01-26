@@ -27,8 +27,12 @@ export default function Header() {
 
       <nav className="flex gap-5 items-center bg-glass bg-primary/70 p-3 rounded-xl fixed right-5 border border-gray-700 justify-evenly">
         {navItems.map(({ href, name }) => (
-          <Link key={name} href={href}>
-            <p className={cn("text-sm", path === href && "hidden")}>{name}</p>
+          <Link
+            key={name}
+            href={href}
+            className={cn("text-sm", path === href && "hidden")}
+          >
+            <p>{name}</p>
           </Link>
         ))}
       </nav>

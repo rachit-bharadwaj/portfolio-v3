@@ -1,7 +1,9 @@
 import { portfolioImages } from "@/public/images";
 import { ProjectsProps } from "@/types/portfolio";
 import {
+  dart,
   express,
+  flutter,
   html,
   javascript,
   mongoDB,
@@ -85,17 +87,17 @@ export const personalProjects: ProjectsProps[] = [
     description:
       "This is a simple weather app built using Flutter that allows users to get real-time weather forecasts for any location. Users can input their desired city, and the app will display the current weather conditions, hourly forecasts, and additional weather information.",
     image: weatherAppMobile,
-    github: "https://github.com/rachit-bharadwaj/devog",
+    github: "https://github.com/rachit-bharadwaj/weather_app_flutter",
     technologies: [
       {
         id: 1,
-        icon: node,
-        name: "Node.js",
+        icon: flutter,
+        name: "Flutter",
       },
       {
         id: 2,
-        icon: javascript,
-        name: "JavaScript",
+        icon: dart,
+        name: "Dart",
       },
     ],
   },
