@@ -12,7 +12,7 @@ export default function Header() {
   const path = usePathname();
 
   return (
-    <header className="hidden lg:flex items-center gap-5 justify-between sticky top-0">
+    <header className="hidden lg:flex items-center gap-5 justify-between">
       {navItems.map(({ href, name }) => (
         <h2
           key={name}
@@ -25,7 +25,7 @@ export default function Header() {
         </h2>
       ))}
 
-      <nav className="flex gap-5 items-center">
+      <nav className="flex gap-5 items-center bg-glass bg-primary/70 p-3 rounded-xl fixed right-5 border border-gray-700 justify-evenly">
         {navItems.map(({ href, name }) => (
           <Link key={name} href={href}>
             <p className={cn("text-sm", path === href && "hidden")}>{name}</p>
