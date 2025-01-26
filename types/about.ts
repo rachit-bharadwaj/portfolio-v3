@@ -6,3 +6,11 @@ export type OverviewCardProps = {
   Icon: ElementType;
   href: string;
 };
+
+export type EducationCardProps = {
+  title: string;
+  school: string;
+  startDate: string;
+  endDate: string;
+  grade: string;
+};

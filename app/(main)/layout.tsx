@@ -12,7 +12,7 @@ export default function MainLayout({
     <div>
       <main className="flex py-3 flex-col gap-10 lg:h-screen lg:overflow-hidden lg:flex-row">
         <Infobar />
-        <section className="border border-gray-700 rounded-xl bg-primary p-5 mb-24 lg:mb-0">
+        <section className="border border-gray-700 rounded-xl bg-primary p-5 mb-24 lg:mb-0 overflow-auto">
           <Header />
           {children}
         </section>

@@ -12,7 +12,7 @@ export default function Header() {
   const path = usePathname();
 
   return (
-    <header className="hidden lg:flex items-center gap-5 justify-between">
+    <header className="hidden lg:flex items-center gap-5 justify-between sticky top-0">
       {navItems.map(({ href, name }) => (
         <h2
           key={name}

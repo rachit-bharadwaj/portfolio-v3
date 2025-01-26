@@ -12,7 +12,7 @@ export default function OverviewCard({
   return (
     <Link
       href={href}
-      className="bg-dark-100 p-5 rounded-xl flex flex-col gap-1 w-44 items-center hover:border-l-purplish hover:border-l"
+      className="bg-dark-100 p-5 rounded-xl flex flex-col gap-1 w-44 items-center border-l-purplish border-l hover:border-t-purplish hover:border-t"
     >
       <Icon className="text-gray-400" />
 

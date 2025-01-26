@@ -1,7 +1,11 @@
-import { overviewCards } from "@/constants/about";
-import OverviewCard from "@/partials/OverviewCard";
-import { homeImages } from "@/public/images";
 import Image from "next/image";
+
+// locals
+import { overviewCards } from "@/constants/about";
+import { homeImages } from "@/public/images";
+
+// partials
+import { OverviewCard } from "@/partials";
 
 export default function Overview() {
   return (
