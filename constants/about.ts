@@ -1,4 +1,9 @@
-import { EducationCardProps, OverviewCardProps } from "@/types/about";
+import { homeIcons } from "@/public/icons";
+import {
+  EducationCardProps,
+  OverviewCardProps,
+  SkillCardProps,
+} from "@/types/about";
 
 // icons
 import { BriefcaseBusiness, Code2 } from "lucide-react";
@@ -39,5 +44,187 @@ export const educationCards: EducationCardProps[] = [
     startDate: "APR 2017",
     endDate: "MAR 2018",
     grade: "9.57 CGPA",
+  },
+];
+
+const {
+  // programming languages
+  c,
+  cpp,
+  python,
+  dart,
+  typescript,
+  javascript,
+
+  // web-frontend
+  next,
+  react,
+  redux,
+  zustand,
+  tailwind,
+
+  // backend
+  express,
+  node,
+
+  // database
+  postgres,
+  mongoDB,
+  dynamoDB,
+  prisma,
+  mongoose,
+
+  // mobile dev
+  reactNative,
+  expo,
+  flutter,
+
+  // tools
+  git,
+  aws,
+  docker,
+  firebase,
+  prometheus,
+  grafana,
+} = homeIcons;
+
+export const skills: SkillCardProps[] = [
+  {
+    title: "Programming Languages",
+    icons: [
+      {
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        icon: javascript,
+        name: "JavaScript",
+      },
+      {
+        icon: c,
+        name: "C",
+      },
+      {
+        icon: cpp,
+        name: "C++",
+      },
+      {
+        icon: python,
+        name: "Python",
+      },
+      {
+        icon: dart,
+        name: "Dart",
+      },
+    ],
+  },
+  {
+    title: "Web Frontend",
+    icons: [
+      {
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        icon: react,
+        name: "React.js",
+      },
+      {
+        icon: redux,
+        name: "Redux",
+      },
+      {
+        icon: zustand,
+        name: "Zustand",
+      },
+      {
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "Backend",
+    icons: [
+      {
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        icon: express,
+        name: "Express",
+      },
+    ],
+  },
+  {
+    title: "Database",
+    icons: [
+      {
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        icon: postgres,
+        name: "PostgreSQL",
+      },
+      {
+        icon: dynamoDB,
+        name: "DynamoDB",
+      },
+      {
+        icon: prisma,
+        name: "Prisma",
+      },
+      {
+        icon: mongoose,
+        name: "Mongoose",
+      },
+    ],
+  },
+  {
+    title: "Mobile Development",
+    icons: [
+      {
+        icon: reactNative,
+        name: "React Native",
+      },
+      {
+        icon: expo,
+        name: "Expo",
+      },
+      {
+        icon: flutter,
+        name: "Flutter",
+      },
+    ],
+  },
+  {
+    title: "Tools",
+    icons: [
+      {
+        icon: git,
+        name: "Git",
+      },
+      {
+        icon: firebase,
+        name: "Firebase",
+      },
+      {
+        icon: aws,
+        name: "AWS",
+      },
+      {
+        icon: docker,
+        name: "Docker",
+      },
+      {
+        icon: prometheus,
+        name: "Prometheus",
+      },
+      {
+        icon: grafana,
+        name: "Grafana",
+      },
+    ],
   },
 ];

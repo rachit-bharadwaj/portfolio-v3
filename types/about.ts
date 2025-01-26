@@ -14,3 +14,13 @@ export type EducationCardProps = {
   endDate: string;
   grade: string;
 };
+
+export type SkillCardProps = {
+  title: string;
+  icons: SkillIcon[];
+};
+
+type SkillIcon = {
+  icon: string;
+  name: string;
+};
