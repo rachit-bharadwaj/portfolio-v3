@@ -17,7 +17,7 @@ export default function Header() {
         <h2
           key={name}
           className={cn(
-            "text-2xl font-bold",
+            "text-5xl font-bold text-gray-400",
             path === href ? "opacity-100" : "opacity-0"
           )}
         >

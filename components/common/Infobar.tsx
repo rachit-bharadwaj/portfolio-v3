@@ -7,7 +7,7 @@ export default function Infobar() {
   return (
     <section className="bg-primary p-5 rounded-xl border-gray-700 border flex flex-col gap-7 w-fit lg:h-full">
       {/* upper row of objects */}
-      <div className="flex items-center gap-5 lg:flex-col">
+      <div className="flex items-center gap-5 lg:flex-col lg:items-start">
         <Link
           href="/"
           className="bg-dark-100 rounded-xl p-5 w-36 aspect-square"
@@ -22,17 +22,15 @@ export default function Infobar() {
         </Link>
 
         <div className="flex flex-col gap-2">
-          <p className="text-4xl font-bold">Rachit Bharadwaj</p>
-          <span className="bg-purplish/10 text-purplish p-1.5 rounded-xl w-fit">
-            Software Engineer
-          </span>
+          <p className="text-4xl font-bold lg:text-5xl">Rachit Bharadwaj</p>
+          <span className="badge w-fit">Software Engineer</span>
         </div>
       </div>
 
       <hr className="hr" />
 
       {/* middle row of objects */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 lg:gap-7">
         {contactInfo.map(({ label, value, Icon, href }) => (
           <div key={label} className="flex gap-5 items-center">
             <div className="bg-purplish/10 p-2 rounded-xl">

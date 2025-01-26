@@ -20,7 +20,7 @@ export type SkillCardProps = {
   icons: SkillIcon[];
 };
 
-type SkillIcon = {
+export type SkillIcon = {
   icon: string;
   name: string;
 };

@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function SkillsCard({ icons, title }: SkillCardProps) {
   return (
-    <div className="bg-dark-100 p-5 flex flex-col gap-5 rounded-xl w-full lg:w-auto border-l-purplish border-l hover:border-t-purplish hover:border-t">
+    <div className="card-container w-full lg:w-auto">
       <p className="text-xl font-semibold">{title}</p>
 
       <div className="flex flex-wrap gap-5 items-center justify-evenly">

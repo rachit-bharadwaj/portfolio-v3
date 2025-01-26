@@ -1,0 +1,271 @@
+import { portfolioImages } from "@/public/images";
+import { ProjectsProps } from "@/types/portfolio";
+import {
+  express,
+  html,
+  javascript,
+  mongoDB,
+  next,
+  node,
+  react,
+  socketIO,
+  tailwind,
+} from "./about";
+
+const {
+  chatox,
+  devog,
+  simpleImageUploader,
+  vbspu2,
+  weatherApp,
+  todoApp,
+  nextStarter,
+  weatherAppMobile,
+} = portfolioImages;
+
+export const personalProjects: ProjectsProps[] = [
+  {
+    title: "Devog",
+    category: "Web",
+    subtitle: "Fullstack blog app",
+    description:
+      "This blogging web-app leverages primarily Next.js, Tailwind CSS, MongoDB and more technologies. This robust platform offers full functionality for reading and creating blogs, featuring a user-friendly WYSIWYG text editor.",
+    image: devog,
+    link: "https://devog.vercel.app",
+    github: "https://github.com/rachit-bharadwaj/devog",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "Next Starter",
+    category: "Package",
+    subtitle: "NPM package for next js starter template",
+    description:
+      "A CLI tool to create a fully customized Next.js application quickly and easily. This package sets up a Next.js project preconfigured with Tailwind CSS, Shadcn, TypeScript, and custom folder structures, saving you time and effort.",
+    image: nextStarter,
+    link: "https://www.npmjs.com/package/@rachitbharadwaj/create-next-app",
+    github: "https://github.com/rachit-bharadwaj/next-starter",
+    technologies: [
+      {
+        id: 1,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 2,
+        icon: javascript,
+        name: "JavaScript",
+      },
+    ],
+  },
+  {
+    title: "Weather App - Mobile",
+    category: "Mobile",
+    subtitle: "Flutter weather app",
+    description:
+      "This is a simple weather app built using Flutter that allows users to get real-time weather forecasts for any location. Users can input their desired city, and the app will display the current weather conditions, hourly forecasts, and additional weather information.",
+    image: weatherAppMobile,
+    github: "https://github.com/rachit-bharadwaj/devog",
+    technologies: [
+      {
+        id: 1,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 2,
+        icon: javascript,
+        name: "JavaScript",
+      },
+    ],
+  },
+  {
+    title: "Chatox",
+    category: "Web",
+    subtitle: "Real-time chat app",
+    description:
+      "Chatox is a feature-rich web application designed for seamless real-time communication. Built with modern technologies like MERN stack, TypeScript, MongoDB, Socket.IO and more, Chatox offers a smooth and responsive UI for users to connect and chat.",
+    image: chatox,
+    link: "https://chatox-vzh5.onrender.com",
+    github: "https://github.com/rachit-bharadwaj/chatox",
+    technologies: [
+      {
+        id: 1,
+        icon: react,
+        name: "React.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        id: 4,
+        icon: socketIO,
+        name: "Socket.IO",
+      },
+      {
+        id: 5,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "Simple Image Uploader",
+    category: "Web",
+    subtitle: "Fullstack image storage app",
+    description:
+      "Simple Image Uploader: A sleek solution for seamless image uploading and management. Powered by Next.js and MongoDB, it guarantees secure, user-friendly functionality. Perfect for efficient image management.",
+    image: simpleImageUploader,
+    link: "https://simple-image-uploader-project.vercel.app",
+    github: "https://github.com/rachit-bharadwaj/simple-image-uploader",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "VBSPU Redesigned",
+    category: "Web",
+    subtitle: "University website UI",
+    description:
+      "In this project I revamped the frontend of my university's website using Next.js. The redesign enhances user experience and accessibility while maintaining the site's functionality and informative content.",
+    image: vbspu2,
+    github: "https://github.com/rachit-bharadwaj/vbspu-ui-redesign",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "Weather App",
+    category: "Web",
+    subtitle: "Fullstack weather app",
+    description:
+      "This is a full stack weather app built using HTML, CSS, Express JS and Node JS. It fetches weather data from OpenWeatherMap API and displays it to the user. It also allows users to search for weather of any city.",
+    image: weatherApp,
+    link: "https://weather-app-express-project.vercel.app",
+    github: "https://github.com/rachit-bharadwaj/weather-app",
+    technologies: [
+      {
+        id: 1,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 2,
+        icon: express,
+        name: "Express.js",
+      },
+      {
+        id: 3,
+        icon: html,
+        name: "HTML",
+      },
+      {
+        id: 4,
+        icon: javascript,
+        name: "JavaScript",
+      },
+      {
+        id: 5,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "Todo App",
+    category: "Web",
+    subtitle: "Frontend based todo app",
+    description:
+      "This is a todo app built using core technologies like HTML, CSS and JS. It allows users to add, delete and edit tasks. This is full fledged CRUD application.",
+    image: todoApp,
+    link: "https://weather-app-express-project.vercel.app",
+    github: "https://github.com/rachit-bharadwaj/weather-app",
+    technologies: [
+      {
+        id: 1,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 2,
+        icon: express,
+        name: "Express.js",
+      },
+      {
+        id: 3,
+        icon: html,
+        name: "HTML",
+      },
+      {
+        id: 4,
+        icon: javascript,
+        name: "JavaScript",
+      },
+      {
+        id: 5,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
+];

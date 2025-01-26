@@ -10,6 +10,7 @@ import firebase from "./home/firebase.svg";
 import flutter from "./home/flutter.svg";
 import git from "./home/git.svg";
 import grafana from "./home/grafana.svg";
+import html from "./home/html.svg";
 import javascript from "./home/javascript.svg";
 import mongoDB from "./home/mongodb.svg";
 import mongoose from "./home/mongoose.svg";
@@ -22,6 +23,7 @@ import python from "./home/python.svg";
 import reactNative from "./home/react-native.svg";
 import react from "./home/react.svg";
 import redux from "./home/redux.svg";
+import socketIO from "./home/socketio.svg";
 import tailwind from "./home/tailwind.svg";
 import typescript from "./home/typescript.svg";
 import zustand from "./home/zustand.webp";
@@ -54,4 +56,6 @@ export const homeIcons = {
   firebase,
   prometheus,
   grafana,
+  socketIO,
+  html,
 };

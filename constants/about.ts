@@ -19,7 +19,7 @@ export const overviewCards: OverviewCardProps[] = [
     title: "Projects",
     value: "10+",
     Icon: Code2,
-    href: "/projects",
+    href: "/portfolio",
   },
 ];
 
@@ -47,7 +47,7 @@ export const educationCards: EducationCardProps[] = [
   },
 ];
 
-const {
+export const {
   // programming languages
   c,
   cpp,
@@ -62,10 +62,12 @@ const {
   redux,
   zustand,
   tailwind,
+  html,
 
   // backend
   express,
   node,
+  socketIO,
 
   // database
   postgres,
@@ -141,6 +143,10 @@ export const skills: SkillCardProps[] = [
         icon: tailwind,
         name: "Tailwind CSS",
       },
+      {
+        icon: html,
+        name: "HTML",
+      },
     ],
   },
   {
@@ -153,6 +159,10 @@ export const skills: SkillCardProps[] = [
       {
         icon: express,
         name: "Express",
+      },
+      {
+        icon: socketIO,
+        name: "Socket.IO",
       },
     ],
   },

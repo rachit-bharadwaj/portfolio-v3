@@ -1,27 +1,22 @@
 import { NavItem } from "@/types/navbar";
 
 // icons
-import { Dock, File, MessageCircle, Podcast } from "lucide-react";
+import { BriefcaseBusiness, Dock, Podcast } from "lucide-react";
 
 export const navItems: NavItem[] = [
   {
-    name: "Resume",
-    href: "/resume",
-    Icon: File,
-  },
-  {
     name: "Portfolio",
-    href: "/projects",
+    href: "/portfolio",
     Icon: Dock,
   },
   {
-    name: "Blog",
-    href: "/blog",
-    Icon: Podcast,
+    name: "Experience",
+    href: "/experience",
+    Icon: BriefcaseBusiness,
   },
   {
-    name: "Contact",
-    href: "/contact",
-    Icon: MessageCircle,
+    name: "Blogs",
+    href: "/blogs",
+    Icon: Podcast,
   },
 ];

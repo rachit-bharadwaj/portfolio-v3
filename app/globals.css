@@ -73,6 +73,17 @@ body {
   .hr {
     @apply border-b border-t-0 border-gray-400/10;
   }
+  .page {
+    @apply py-5 flex flex-col gap-20;
+  }
+
+  .card-container {
+    @apply bg-dark-100 p-5 flex flex-col gap-5 rounded-xl border-l-purplish border-l hover:border-t-purplish hover:border-t;
+  }
+
+  .badge {
+    @apply bg-purplish/10 text-purplish py-1 px-3 rounded-xl;
+  }
 
   .bg-glass {
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
