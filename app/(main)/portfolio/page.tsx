@@ -1,9 +1,11 @@
-import { Projects } from "@/components/portfolio";
+import { PersonalProjects, ProfessionalProjects } from "@/components/portfolio";
 
 export default function PortfolioPage() {
   return (
     <div className="page">
-      <Projects />
+      <ProfessionalProjects />
+
+      <PersonalProjects />
     </div>
   );
 }

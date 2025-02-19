@@ -9,6 +9,7 @@ import { ProjectsProps } from "@/types/portfolio";
 // icons
 import { HiExternalLink } from "react-icons/hi";
 import { IoLogoGithub } from "react-icons/io5";
+import { CgOrganisation } from "react-icons/cg";
 
 export default function ProjectCard({
   category,
@@ -59,6 +60,12 @@ export default function ProjectCard({
             <IoLogoGithub className="text-xl" />
             <p>Star the project</p>
           </Link>
+        )}
+        {client && (
+          <div className="bg-primary py-3 md:py-2 px-5 rounded-xl flex items-center gap-2 text-sm w-full md:w-auto justify-center md:justify-normal">
+            <CgOrganisation className="text-xl" />
+            <p>{client}</p>
+          </div>
         )}
         {link && (
           <Link

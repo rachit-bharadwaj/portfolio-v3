@@ -1,16 +1,21 @@
 import avatar from "./common/avatar.png";
+import me2 from "./common/me.png";
 
 import me from "./home/me.jpg";
 
-// portfolio
-import devog from "./portfolio/devog.webp";
+// portfolio --- personal projects
 import chatox from "./portfolio/chatox.webp";
-import simpleImageUploader from "./portfolio/simple-image-uploader.webp";
-import vbspu2 from "./portfolio/vbspu2.webp";
-import weatherApp from "./portfolio/weather.webp";
-import todoApp from "./portfolio/todo.webp";
-import weatherAppMobile from "./portfolio/weather-app-mobile.jpg";
+import devog from "./portfolio/devog.webp";
 import nextStarter from "./portfolio/next-starter.png";
+import simpleImageUploader from "./portfolio/simple-image-uploader.webp";
+import todoApp from "./portfolio/todo.webp";
+import vbspu2 from "./portfolio/vbspu2.webp";
+import weatherAppMobile from "./portfolio/weather-app-mobile.jpg";
+import weatherApp from "./portfolio/weather.webp";
+// portfolio --- professional projects
+import aamdhane from "./portfolio/aamdhane.png";
+import cholaChariots from "./portfolio/chola-chariots.png";
+import teleEssi from "./portfolio/tele-essi.png";
 
 export const portfolioImages = {
   devog,
@@ -21,10 +26,14 @@ export const portfolioImages = {
   todoApp,
   weatherAppMobile,
   nextStarter,
+  // professional projects
+  aamdhane,
+  cholaChariots,
+  teleEssi,
 };
 
 export const homeImages = {
   me,
 };
 
-export const images = { avatar };
+export const images = { avatar, me2 };

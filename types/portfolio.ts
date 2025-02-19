@@ -1,5 +1,4 @@
 import { StaticImageData } from "next/image";
-import { SkillIcon } from "./about";
 
 export type ProjectsProps = {
   title: string;

@@ -1,1 +1,2 @@
-export { default as Projects } from "./Projects";
+export { default as PersonalProjects } from "./PersonalProjects";
+export { default as ProfessionalProjects } from "./ProfessionalProjects";

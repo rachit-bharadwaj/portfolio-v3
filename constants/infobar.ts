@@ -9,7 +9,7 @@ export const contactInfo: ContactInfo[] = [
   {
     label: "Email",
     value: "rachitbharadwaj52@gmail.com",
-    href: "mailto:rachitbharadwaj52@gmail",
+    href: "mailto:rachitbharadwaj52@gmail.com",
     Icon: Mail,
   },
   {

@@ -9,7 +9,9 @@ import {
   mongoDB,
   next,
   node,
+  postgres,
   react,
+  reactNative,
   socketIO,
   tailwind,
 } from "./about";
@@ -23,6 +25,10 @@ const {
   todoApp,
   nextStarter,
   weatherAppMobile,
+  // professional projects
+  aamdhane,
+  // cholaChariots,
+  teleEssi,
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
@@ -267,6 +273,115 @@ export const personalProjects: ProjectsProps[] = [
         id: 5,
         icon: tailwind,
         name: "Tailwind CSS",
+      },
+    ],
+  },
+];
+
+export const professionalProjects: ProjectsProps[] = [
+  {
+    title: "Aamdhane",
+    category: "Web",
+    subtitle: "Job matching platform",
+    description:
+      "AamDhanE is a blue-collar job match-making and workforce management platform.",
+    image: aamdhane,
+    link: "https://aamdhane.com",
+    client: "ZeddLabz",
+    technologies: [
+      {
+        id: 1,
+        icon: react,
+        name: "React.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: postgres,
+        name: "PostgreSQL",
+      },
+    ],
+  },
+  // {
+  //   title: "Chola Chariots",
+  //   category: "Web",
+  //   subtitle: "Ride booking app",
+  //   description:
+  //     "Chola Chariots is an on-demand ride booking app for the Chola community. It allows users to book rides and offer rides for others to book.",
+  //   image: cholaChariots,
+  //   link: "https://play.google.com/store/apps/details?id=com.chola.rides",
+  //   client: "ZeddLabz",
+  //   technologies: [
+  //     {
+  //       id: 1,
+  //       icon: react,
+  //       name: "React.js",
+  //     },
+  //     {
+  //       id: 2,
+  //       icon: node,
+  //       name: "Node.js",
+  //     },
+  //     {
+  //       id: 3,
+  //       icon: tailwind,
+  //       name: "Tailwind CSS",
+  //     },
+  //     {
+  //       id: 4,
+  //       icon: postgres,
+  //       name: "PostgreSQL",
+  //     },
+  //   ],
+  // },
+  {
+    title: "TELE-ESSI",
+    category: "Web & Mobile",
+    subtitle: "Tele-School Health Led Epilepsy Smart Schools",
+    description:
+      "An innovative initiative led by Guru Gobind Singh Medical College and Hospital to improve health and educational outcomes for children with epilepsy.",
+    image: teleEssi,
+    link: "https://teleessi.netlify.app",
+    client: "ZeddLabz",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: reactNative,
+        name: "React Native",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: postgres,
+        name: "PostgreSQL",
       },
     ],
   },
