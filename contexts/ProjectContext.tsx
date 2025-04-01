@@ -49,54 +49,102 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const lowercaseQuery = query.toLowerCase();
+    const lowercaseQuery = query.toLowerCase().trim();
     
     // Filter personal projects
     const filteredPersonal = personalProjects.filter((project) => {
+      // Check if project title matches
       const titleMatch = project.title.toLowerCase().includes(lowercaseQuery);
+      
+      // Check if project description matches
+      const descriptionMatch = project.description.toLowerCase().includes(lowercaseQuery);
       
       // Check if technologies array exists and has items with name property
       const hasTechnologies = Array.isArray(project.technologies) && project.technologies.length > 0;
       
-      // Only try to match technologies if the array is valid
-      const techMatch = hasTechnologies && project.technologies.some((tech) => {
-        if (!tech || typeof tech.name !== 'string') {
-          console.warn(`Invalid technology in project "${project.title}"`, tech);
+      // Check for technology matches with smarter detection
+      let techMatch = false;
+      if (hasTechnologies) {
+        techMatch = project.technologies.some((tech) => {
+          if (!tech || typeof tech.name !== 'string') {
+            return false;
+          }
+          
+          const techName = tech.name.toLowerCase();
+          
+          // Direct match with the technology name (e.g., "react" matches "React.js")
+          if (techName.includes(lowercaseQuery)) {
+            console.log(`Tech match (direct) found in "${project.title}": "${techName}" contains "${lowercaseQuery}"`);
+            return true;
+          }
+          
+          // Special case for common technology terms
+          if (lowercaseQuery === "next" && techName.includes("next.js")) {
+            console.log(`Tech match (special case) found in "${project.title}": "${techName}" matches search for "next"`);
+            return true;
+          }
+          
+          if (lowercaseQuery === "react" && 
+             (techName.includes("react.js") || techName.includes("react native"))) {
+            console.log(`Tech match (special case) found in "${project.title}": "${techName}" matches search for "react"`);
+            return true;
+          }
+          
           return false;
-        }
-        const match = tech.name.toLowerCase().includes(lowercaseQuery);
-        if (match) {
-          console.log(`Tech match found in "${project.title}" for "${lowercaseQuery}":`, tech.name);
-        }
-        return match;
-      });
+        });
+      }
       
-      return titleMatch || techMatch;
+      // Return true if any of the conditions match
+      return titleMatch || descriptionMatch || techMatch;
     });
     
     setFilteredPersonalProjects(filteredPersonal);
     
     // Filter professional projects
     const filteredProfessional = professionalProjects.filter((project) => {
+      // Check if project title matches
       const titleMatch = project.title.toLowerCase().includes(lowercaseQuery);
+      
+      // Check if project description matches
+      const descriptionMatch = project.description.toLowerCase().includes(lowercaseQuery);
       
       // Check if technologies array exists and has items with name property
       const hasTechnologies = Array.isArray(project.technologies) && project.technologies.length > 0;
       
-      // Only try to match technologies if the array is valid
-      const techMatch = hasTechnologies && project.technologies.some((tech) => {
-        if (!tech || typeof tech.name !== 'string') {
-          console.warn(`Invalid technology in project "${project.title}"`, tech);
+      // Check for technology matches with smarter detection
+      let techMatch = false;
+      if (hasTechnologies) {
+        techMatch = project.technologies.some((tech) => {
+          if (!tech || typeof tech.name !== 'string') {
+            return false;
+          }
+          
+          const techName = tech.name.toLowerCase();
+          
+          // Direct match with the technology name (e.g., "react" matches "React.js")
+          if (techName.includes(lowercaseQuery)) {
+            console.log(`Tech match (direct) found in "${project.title}": "${techName}" contains "${lowercaseQuery}"`);
+            return true;
+          }
+          
+          // Special case for common technology terms
+          if (lowercaseQuery === "next" && techName.includes("next.js")) {
+            console.log(`Tech match (special case) found in "${project.title}": "${techName}" matches search for "next"`);
+            return true;
+          }
+          
+          if (lowercaseQuery === "react" && 
+             (techName.includes("react.js") || techName.includes("react native"))) {
+            console.log(`Tech match (special case) found in "${project.title}": "${techName}" matches search for "react"`);
+            return true;
+          }
+          
           return false;
-        }
-        const match = tech.name.toLowerCase().includes(lowercaseQuery);
-        if (match) {
-          console.log(`Tech match found in "${project.title}" for "${lowercaseQuery}":`, tech.name);
-        }
-        return match;
-      });
+        });
+      }
       
-      return titleMatch || techMatch;
+      // Return true if any of the conditions match
+      return titleMatch || descriptionMatch || techMatch;
     });
     
     setFilteredProfessionalProjects(filteredProfessional);
