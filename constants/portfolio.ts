@@ -246,7 +246,7 @@ export const personalProjects: ProjectsProps[] = [
     description:
       "This is a todo app built using core technologies like HTML, CSS and JS. It allows users to add, delete and edit tasks. This is full fledged CRUD application.",
     image: todoApp,
-    link: "https://weather-app-express-project.vercel.app",
+    link: "https://to-do-app-html-js.vercel.app",
     github: "https://github.com/rachit-bharadwaj/weather-app",
     technologies: [
       {
@@ -281,7 +281,7 @@ export const personalProjects: ProjectsProps[] = [
 export const professionalProjects: ProjectsProps[] = [
   {
     title: "Aamdhane",
-    category: "Web",
+    category: "Web & Mobile",
     subtitle: "Job matching platform",
     description:
       "AamDhanE is a blue-collar job match-making and workforce management platform.",

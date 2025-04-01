@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 
 // components
 import { BottomNavbar, Header, Infobar } from "@/components/common";
+import { ProjectProvider } from "@/contexts/ProjectContext";
 
 export default function MainLayout({
   children,
@@ -14,7 +15,9 @@ export default function MainLayout({
         <Infobar />
         <section className="border border-gray-700 rounded-xl bg-primary p-5 mb-24 lg:mb-0 overflow-auto w-full">
           <Header />
-          {children}
+          <ProjectProvider>
+            {children}
+          </ProjectProvider>
         </section>
       </main>
       <BottomNavbar />

@@ -1,15 +1,23 @@
-import { professionalProjects } from "@/constants/portfolio";
+"use client";
+
+import { ProjectsProps } from "@/types/portfolio";
 import { SectionTitle } from "@/partials";
 import ProjectCard from "@/partials/ProjectCard";
 
-export default function ProfessionalProjects() {
+type ProfessionalProjectsProps = {
+  projects: ProjectsProps[];
+};
+
+export default function ProfessionalProjects({
+  projects,
+}: ProfessionalProjectsProps) {
   return (
-    <section className="my-5">
+    <section>
       <div className="flex flex-col gap-5">
         <SectionTitle title="Professional Projects" />
 
         <div className="flex flex-wrap justify-evenly gap-5">
-          {professionalProjects.map((project) => (
+          {projects.map((project) => (
             <ProjectCard key={project.title} {...project} />
           ))}
         </div>
