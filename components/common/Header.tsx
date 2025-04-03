@@ -18,7 +18,7 @@ export default function Header() {
           key={name}
           className={cn(
             "text-5xl font-bold text-gray-400",
-            path === href ? "opacity-100" : "opacity-0"
+            path === href ? "opacity-100" : "hidden"
           )}
         >
           {name}

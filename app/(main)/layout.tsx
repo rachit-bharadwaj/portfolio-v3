@@ -3,6 +3,7 @@ import { ReactNode } from "react";
 // components
 import { BottomNavbar, Header, Infobar } from "@/components/common";
 import { ProjectProvider } from "@/contexts/ProjectContext";
+import { ExperienceProvider } from "@/contexts/ExperienceContext";
 
 export default function MainLayout({
   children,
@@ -16,7 +17,9 @@ export default function MainLayout({
         <section className="border border-gray-700 rounded-xl bg-primary p-5 mb-24 lg:mb-0 overflow-auto w-full">
           <Header />
           <ProjectProvider>
-            {children}
+            <ExperienceProvider>
+              {children}
+            </ExperienceProvider>
           </ProjectProvider>
         </section>
       </main>
