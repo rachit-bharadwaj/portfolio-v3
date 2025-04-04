@@ -8,13 +8,13 @@ export default function Infobar() {
     <section className="bg-primary p-5 rounded-xl border-gray-700 border flex flex-col gap-7 w-fit lg:h-full">
       {/* upper row of objects */}
       <div className="flex items-center gap-5 lg:flex-col lg:items-start">
-        <Link href="/" className="bg-dark-100 rounded-xl w-36 aspect-square">
+        <Link href="/" className="bg-dark-100 rounded-xl w-36 aspect-square p-2">
           <Image
-            src={images.me2}
+            src={images.me3}
             alt="avatar"
             width={500}
             height={500}
-            className="h-fit w-full rounded-full"
+            className="h-fit w-full rounded-xl"
           />
         </Link>
 
