@@ -49,13 +49,12 @@ export function BlogProvider({ children }: { children: ReactNode }) {
         return true;
       }
       
-      // Search by title, summary, tags, and category
+      // Search by title, tags, and category
       const titleMatch = post.title.toLowerCase().includes(lowercaseQuery);
-      const summaryMatch = post.summary.toLowerCase().includes(lowercaseQuery);
       const tagsMatch = post.tags.some(tag => tag.toLowerCase().includes(lowercaseQuery));
       const categoryMatch = post.category.toLowerCase().includes(lowercaseQuery);
       
-      return titleMatch || summaryMatch || tagsMatch || categoryMatch;
+      return titleMatch || tagsMatch || categoryMatch;
     });
     
     setFilteredBlogPosts(filtered);

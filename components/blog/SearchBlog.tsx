@@ -15,7 +15,7 @@ export default function SearchBlog() {
       <div className="w-full max-w-xl relative bg-dark-100 shadow-md rounded-xl">
         <input
           type="text"
-          placeholder="Search articles by title, summary, or tags..."
+          placeholder="Search blogs by title, category or tags..."
           value={searchQuery}
           onChange={handleSearch}
           className="w-full py-3 px-4 pl-12 bg-transparent text-gray-300 text-sm focus:outline-none"
