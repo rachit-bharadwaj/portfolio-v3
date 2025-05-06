@@ -3,8 +3,6 @@
 import { BlogProps } from "@/types/blog";
 import Image from "next/image";
 import Link from "next/link";
-import { FaRegComment, FaRegBookmark, FaExternalLinkAlt } from "react-icons/fa";
-import { AiOutlineHeart } from "react-icons/ai";
 
 export default function BlogCard({
   title,
@@ -53,33 +51,6 @@ export default function BlogCard({
             className="object-cover transition-transform hover:scale-105"
           />
         </Link>
-
-        {/* Interaction buttons */}
-        <div className="flex justify-between items-center mt-auto pt-2 border-t border-gray-700/30">
-          <div className="flex items-center gap-5">
-            <button className="flex items-center gap-1 text-gray-400 hover:text-purplish transition-colors">
-              <AiOutlineHeart className="text-lg" />
-              <span className="text-sm">0</span>
-            </button>
-            <button className="flex items-center gap-1 text-gray-400 hover:text-purplish transition-colors">
-              <FaRegComment className="text-lg" />
-              <span className="text-sm">0</span>
-            </button>
-          </div>
-          <div className="flex items-center gap-4">
-            <button className="flex items-center gap-1 text-gray-400 hover:text-purplish transition-colors">
-              <FaRegBookmark className="text-lg" />
-            </button>
-            <Link 
-              href={link} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="flex items-center gap-1 text-gray-400 hover:text-purplish transition-colors"
-            >
-              <FaExternalLinkAlt className="text-lg" />
-            </Link>
-          </div>
-        </div>
       </div>
     </div>
   );
