@@ -50,7 +50,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       // Check for technology matches
       let techMatch = false;
       if (hasTechnologies) {
-        techMatch = experience.technologies.some((tech) => {
+        techMatch = experience.technologies?.some((tech) => {
           if (!tech || typeof tech.name !== 'string') {
             return false;
           }
@@ -73,7 +73,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
           }
           
           return false;
-        });
+        }) ?? false;
       }
       
       // Return true if any of the conditions match
@@ -95,7 +95,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
       // Check for technology matches
       let techMatch = false;
       if (hasTechnologies) {
-        techMatch = experience.technologies.some((tech) => {
+        techMatch = experience.technologies?.some((tech) => {
           if (!tech || typeof tech.name !== 'string') {
             return false;
           }
@@ -118,7 +118,7 @@ export function ExperienceProvider({ children }: { children: ReactNode }) {
           }
           
           return false;
-        });
+        }) ?? false;
       }
       
       // Return true if any of the conditions match
