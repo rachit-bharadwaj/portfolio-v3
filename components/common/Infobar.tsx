@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function Infobar() {
   return (
-    <section className="bg-primary p-5 rounded-xl border-gray-700 border flex flex-col gap-7 w-fit lg:h-full">
+    <section className="bg-primary p-5 rounded-xl border-gray-700 border flex flex-col gap-7 w-fit lg:h-full overflow-y-auto overflow-x-hidden">
       {/* upper row of objects */}
       <div className="flex items-center gap-5 lg:flex-col lg:items-start">
         <Link href="/" className="bg-dark-100 rounded-xl w-36 aspect-square p-2">
