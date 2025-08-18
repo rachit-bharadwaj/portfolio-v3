@@ -27,7 +27,7 @@ export const contactInfo: ContactInfo[] = [
   {
     label: "Resume",
     value: "View Resume",
-    href: "/RachitBharadwaj - Resume.pdf",
+    href: "/resume.pdf",
     Icon: FileText,
   },
 ];
