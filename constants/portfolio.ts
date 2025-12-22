@@ -1,6 +1,6 @@
+import { homeIcons } from "@/public/icons";
 import { portfolioImages } from "@/public/images";
 import { ProjectsProps } from "@/types/portfolio";
-import { homeIcons } from "@/public/icons";
 
 const {
   dart,
