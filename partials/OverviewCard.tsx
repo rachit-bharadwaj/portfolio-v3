@@ -10,7 +10,7 @@ export default function OverviewCard({
   href,
 }: OverviewCardProps) {
   return (
-    <Link href={href} className="card-container w-44">
+    <Link href={href} className="card-container min-w-44">
       <Icon className="text-gray-400" />
 
       <p className="text-3xl font-bold">{value}</p>
