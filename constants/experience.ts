@@ -1,5 +1,7 @@
 import { ExperienceProps } from "@/types/experience";
-import {
+import { homeIcons } from "@/public/icons";
+
+const {
   aws,
   dynamoDB,
   express,
@@ -12,16 +14,16 @@ import {
   reactNative,
   tailwind,
   typescript,
-} from "./about";
+} = homeIcons;
 
 export const industryExperience: ExperienceProps[] = [
   {
     title: "Software Engineer",
     company: "ZeddLabz",
-    location: "Noida, Uttar Pradesh",
-    duration: "NOV 2024 - present",
+    location: "Bengaluru, Karnataka",
+    duration: "July 2024 - August 2025",
     description:
-      "I am actively involved in developing full-stack applications using the MERN stack and Next.js. My responsibilities include building and optimizing web applications, collaborating with the team to implement new features, and ensuring high performance and responsiveness.",
+      "As a Software Engineer at ZeddLabz, I was responsible for developing full-stack applications using the MERN stack and Next.js. My responsibilities included building and optimizing web applications, collaborating with the team to implement new features, and ensuring high performance and responsiveness.",
     technologies: [
       {
         id: 1,
@@ -64,7 +66,7 @@ export const industryExperience: ExperienceProps[] = [
     title: "Full-Stack Web Developer Intern",
     company: "CodeXcelerate",
     location: "Ludhiana, Punjab",
-    duration: "NOV 2024 - present",
+    duration: "February 2024 - June 2024",
     description:
       "Worked on AWS services like DynamoDB, S3 etc for full-stack industry-level projects. I built optimized web-applications using trending technologies like Next.js, Tailwind CSS, Shadcn and other relevant technologies.",
 
@@ -105,7 +107,7 @@ export const industryExperience: ExperienceProps[] = [
     title: "Web Developer Intern",
     company: "ELVDRIVE",
     location: "Noida, Uttar Pradesh",
-    duration: "MAY 2023 - OCT 2023",
+    duration: "May 2023 - October 2023",
     description:
       "Worked on multiple projects for various companies, focusing on React.js for frontend development and other core technologies like EJS and Express.js. Led frontend development, optimizing functionality and performance with React.js.",
 

@@ -8,16 +8,19 @@ import {
 // icons
 import { BriefcaseBusiness, Code2 } from "lucide-react";
 
+// Import experience and portfolio data
+import { calculateTotalExperience, calculateTotalProjects } from "@/lib/utils";
+
 export const overviewCards: OverviewCardProps[] = [
   {
     title: "Experience",
-    value: "1 year+",
+    value: `${calculateTotalExperience()}+`,
     Icon: BriefcaseBusiness,
     href: "/experience",
   },
   {
     title: "Projects",
-    value: "10+",
+    value: `${calculateTotalProjects()}+`,
     Icon: Code2,
     href: "/portfolio",
   },

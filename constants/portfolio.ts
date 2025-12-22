@@ -1,6 +1,8 @@
 import { portfolioImages } from "@/public/images";
 import { ProjectsProps } from "@/types/portfolio";
-import {
+import { homeIcons } from "@/public/icons";
+
+const {
   dart,
   expo,
   express,
@@ -13,12 +15,12 @@ import {
   next,
   node,
   postgres,
-  react,
+  react: reactJs,
   reactNative,
   socketIO,
   tailwind,
   typescript,
-} from "./about";
+} = homeIcons;
 
 const {
   chatox,
@@ -129,7 +131,7 @@ export const personalProjects: ProjectsProps[] = [
     technologies: [
       {
         id: 1,
-        icon: react,
+        icon: reactJs,
         name: "React.js",
       },
       {
@@ -456,7 +458,7 @@ export const professionalProjects: ProjectsProps[] = [
     technologies: [
       {
         id: 1,
-        icon: react,
+        icon: reactJs,
         name: "React.js",
       },
       {
@@ -530,7 +532,7 @@ export const professionalProjects: ProjectsProps[] = [
     technologies: [
       {
         id: 1,
-        icon: react,
+        icon: reactJs,
         name: "React.js",
       },
       {
@@ -567,7 +569,7 @@ export const professionalProjects: ProjectsProps[] = [
     technologies: [
       {
         id: 1,
-        icon: react,
+        icon: reactJs,
         name: "React.js",
       },
       {
