@@ -25,6 +25,7 @@ import react from "./home/react.svg";
 import redux from "./home/redux.svg";
 import socketIO from "./home/socketio.svg";
 import tailwind from "./home/tailwind.svg";
+import nativewind from "./home/nativewind.svg";
 import typescript from "./home/typescript.svg";
 import zustand from "./home/zustand.webp";
 
@@ -58,4 +59,5 @@ export const homeIcons = {
   grafana,
   socketIO,
   html,
+  nativewind,
 };

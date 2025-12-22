@@ -80,6 +80,7 @@ export const {
   reactNative,
   expo,
   flutter,
+  nativewind,
 
   // tools
   git,
@@ -205,6 +206,10 @@ export const skills: SkillCardProps[] = [
       {
         icon: flutter,
         name: "Flutter",
+      },
+      {
+        icon: nativewind,
+        name: "NativeWind",
       },
     ],
   },

@@ -14,16 +14,22 @@ import todoApp from "./portfolio/todo.webp";
 import vbspu2 from "./portfolio/vbspu2.webp";
 import weatherAppMobile from "./portfolio/weather-app-mobile.jpg";
 import weatherApp from "./portfolio/weather.webp";
+
 // portfolio --- professional projects
 import aamdhane from "./portfolio/aamdhane.png";
+import brekrr from "./portfolio/brekrr.png";
 import cholaChariots from "./portfolio/chola-chariots.png";
 import teleEssi from "./portfolio/tele-essi.png";
+import usq from "./portfolio/usq.png";
+import beeechoo from "./portfolio/beeechoo.png";
+import scraptocash from "./portfolio/scraptocash.png";
+import sds from "./portfolio/sds.png";
 
 // blogs
-import cloudComputing from "./blogs/cloud-computing.png";
-import devOps from "./blogs/devops.png";
-import csrVsSsr from "./blogs/csrssr.png";
 import asyncflowAndEventloop from "./blogs/asyncflow-and-eventloop.png";
+import cloudComputing from "./blogs/cloud-computing.png";
+import csrVsSsr from "./blogs/csrssr.png";
+import devOps from "./blogs/devops.png";
 
 export const blogImages = {
   cloudComputing,
@@ -41,10 +47,16 @@ export const portfolioImages = {
   todoApp,
   weatherAppMobile,
   nextStarter,
+
   // professional projects
+  brekrr,
   aamdhane,
   cholaChariots,
   teleEssi,
+  usq,
+  beeechoo,
+  scraptocash,
+  sds,
 };
 
 export const homeImages = {

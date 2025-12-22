@@ -2,11 +2,14 @@ import { portfolioImages } from "@/public/images";
 import { ProjectsProps } from "@/types/portfolio";
 import {
   dart,
+  expo,
   express,
+  firebase,
   flutter,
   html,
   javascript,
   mongoDB,
+  nativewind,
   next,
   node,
   postgres,
@@ -14,6 +17,7 @@ import {
   reactNative,
   socketIO,
   tailwind,
+  typescript,
 } from "./about";
 
 const {
@@ -25,10 +29,16 @@ const {
   todoApp,
   nextStarter,
   weatherAppMobile,
+
   // professional projects
   aamdhane,
-  // cholaChariots,
+  cholaChariots,
   teleEssi,
+  brekrr,
+  usq,
+  beeechoo,
+  scraptocash,
+  sds,
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
@@ -280,6 +290,235 @@ export const personalProjects: ProjectsProps[] = [
 
 export const professionalProjects: ProjectsProps[] = [
   {
+    title: "Brekrr",
+    category: "Mobile",
+    subtitle: "Social networking app",
+    description:
+      "A modern social networking app that connects people through shared interests and experiences. Brekrr helps users build meaningful connections through innovative features and intuitive design.",
+    image: brekrr,
+    client: "Canaco",
+    technologies: [
+      {
+        id: 1,
+        icon: reactNative,
+        name: "React Native",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: expo,
+        name: "Expo",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: nativewind,
+        name: "NativeWind",
+      },
+      {
+        id: 6,
+        icon: typescript,
+        name: "TypeScript",
+      },
+    ],
+  },
+  {
+    title: "USQ Financial",
+    category: "Web",
+    subtitle: "Crypto investment platform",
+    description:
+      "Blockchain-based investment platform making financial assets accessible to everyday investors. USQ Financial revolutionizes asset management through secure, transparent blockchain technology.",
+    image: usq,
+    link: "https://usqfinancial.com/",
+    client: "Canaco",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 4,
+        icon: mongoDB,
+        name: "Mongo DB",
+      },
+      {
+        id: 5,
+        icon: express,
+        name: "Express.js",
+      },
+      {
+        id: 6,
+        icon: typescript,
+        name: "TypeScript",
+      },
+    ],
+  },
+  {
+    title: "Bee Echoo",
+    category: "Web",
+    subtitle: "Influencer marketing platform",
+    description:
+      "Advertising and brand collaboration platform connecting influencers with businesses for authentic partnerships. Bee Echoo streamlines the influencer marketing process with powerful matching platforms and tools.",
+    image: beeechoo,
+    link: "https://beeechoo.com/",
+    client: "Canaco",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 4,
+        icon: firebase,
+        name: "Firebase",
+      },
+      {
+        id: 5,
+        icon: typescript,
+        name: "TypeScript",
+      },
+    ],
+  },
+  {
+    title: "ScrapToCash",
+    category: "Web",
+    subtitle: "Waste management platform",
+    description:
+      "An innovative waste management platform that turns recyclable materials into monetary value. ScrapToCash connects waste collectors with recycling centers to promote sustainability and economic opportunity.",
+    image: scraptocash,
+    client: "Canaco",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 4,
+        icon: firebase,
+        name: "Firebase",
+      },
+      {
+        id: 5,
+        icon: typescript,
+        name: "TypeScript",
+      },
+    ],
+  },
+  {
+    title: "Sunrise Diagnostic Services",
+    category: "Web",
+    subtitle: "Diagnostic equipment provider",
+    description:
+      "Founded in 2016, Sunrise Diagnostic Services provides high-quality diagnostic equipment for healthcare professionals and laboratories. Offering advanced diagnostic tools that deliver accurate results across various medical fields with commitment to innovation and customer support.",
+    image: sds,
+    client: "Ziostech",
+    technologies: [
+      {
+        id: 1,
+        icon: react,
+        name: "React.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        id: 4,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 5,
+        icon: express,
+        name: "Express.js",
+      },
+    ],
+  },
+  {
+    title: "TELE-ESSI",
+    category: "Web & Mobile",
+    subtitle: "Tele-School Health Led Epilepsy Smart Schools",
+    description:
+      "An innovative initiative led by Guru Gobind Singh Medical College and Hospital to improve health and educational outcomes for children with epilepsy.",
+    image: teleEssi,
+    link: "https://teleessi.netlify.app",
+    client: "ZeddLabz",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: reactNative,
+        name: "React Native",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: postgres,
+        name: "PostgreSQL",
+      },
+    ],
+  },
+  {
     title: "Aamdhane",
     category: "Web & Mobile",
     subtitle: "Job matching platform",
@@ -316,52 +555,20 @@ export const professionalProjects: ProjectsProps[] = [
       },
     ],
   },
-  // {
-  //   title: "Chola Chariots",
-  //   category: "Web",
-  //   subtitle: "Ride booking app",
-  //   description:
-  //     "Chola Chariots is an on-demand ride booking app for the Chola community. It allows users to book rides and offer rides for others to book.",
-  //   image: cholaChariots,
-  //   link: "https://play.google.com/store/apps/details?id=com.chola.rides",
-  //   client: "ZeddLabz",
-  //   technologies: [
-  //     {
-  //       id: 1,
-  //       icon: react,
-  //       name: "React.js",
-  //     },
-  //     {
-  //       id: 2,
-  //       icon: node,
-  //       name: "Node.js",
-  //     },
-  //     {
-  //       id: 3,
-  //       icon: tailwind,
-  //       name: "Tailwind CSS",
-  //     },
-  //     {
-  //       id: 4,
-  //       icon: postgres,
-  //       name: "PostgreSQL",
-  //     },
-  //   ],
-  // },
   {
-    title: "TELE-ESSI",
-    category: "Web & Mobile",
-    subtitle: "Tele-School Health Led Epilepsy Smart Schools",
+    title: "Chola Chariots",
+    category: "Web",
+    subtitle: "Ride booking app",
     description:
-      "An innovative initiative led by Guru Gobind Singh Medical College and Hospital to improve health and educational outcomes for children with epilepsy.",
-    image: teleEssi,
-    link: "https://teleessi.netlify.app",
+      "Chola Chariots is an on-demand ride booking app for the Chola community. It allows users to book rides and offer rides for others to book.",
+    image: cholaChariots,
+    link: "https://play.google.com/store/apps/details?id=com.chola.rides",
     client: "ZeddLabz",
     technologies: [
       {
         id: 1,
-        icon: next,
-        name: "Next.js",
+        icon: react,
+        name: "React.js",
       },
       {
         id: 2,
@@ -370,16 +577,11 @@ export const professionalProjects: ProjectsProps[] = [
       },
       {
         id: 3,
-        icon: reactNative,
-        name: "React Native",
-      },
-      {
-        id: 4,
         icon: tailwind,
         name: "Tailwind CSS",
       },
       {
-        id: 5,
+        id: 4,
         icon: postgres,
         name: "PostgreSQL",
       },
