@@ -1,8 +1,13 @@
 "use client";
 
-import { SearchDSA, CategoryFilter, DifficultyFilter, ProblemGrid } from "@/components/dsa";
+import {
+  CategoryFilter,
+  DifficultyFilter,
+  ProblemGrid,
+  SearchDSA,
+} from "@/components/dsa";
 import { DSAProvider, useDSAContext } from "@/contexts/DSAContext";
-import { Loader2, AlertCircle } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
 
 function DSAContent() {
   const { filteredProblems, isLoading, error } = useDSAContext();
@@ -30,36 +35,22 @@ function DSAContent() {
 
   return (
     <div className="space-y-6">
-      <div className="mb-8">
-        <h1 className="text-5xl font-bold mb-2 bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent">
-          DSA Problems
-        </h1>
-        <p className="text-gray-400">
-          Explore my solutions to various data structures and algorithms problems from{" "}
-          <a
-            href="https://github.com/rachit-bharadwaj/DSA"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-purplish hover:underline"
-          >
-            GitHub
-          </a>
-        </p>
-      </div>
-
       <SearchDSA />
       <CategoryFilter />
       <DifficultyFilter />
-      
+
       {filteredProblems.length > 0 && (
         <div className="mb-4">
           <p className="text-sm text-gray-500">
-            Showing <span className="text-purplish font-semibold">{filteredProblems.length}</span>{" "}
+            Showing{" "}
+            <span className="text-purplish font-semibold">
+              {filteredProblems.length}
+            </span>{" "}
             {filteredProblems.length === 1 ? "problem" : "problems"}
           </p>
         </div>
       )}
-      
+
       <ProblemGrid />
     </div>
   );
