@@ -178,8 +178,15 @@ function identifyPlatform(url: string): string {
 }
 
 function extractTagsFromCode(code: string, category: string): string[] {
-  const tags = [category];
+  // Normalize category to lowercase for comparison
+  const normalizedCategory = category.toLowerCase();
+  const tags: string[] = [];
   const lowerCode = code.toLowerCase();
+  
+  // Add category if it's a valid tag (normalized)
+  if (normalizedCategory && normalizedCategory.trim()) {
+    tags.push(normalizedCategory);
+  }
   
   // Common DSA tags
   const commonTags = [
@@ -204,8 +211,12 @@ function extractTagsFromCode(code: string, category: string): string[] {
     "sort",
   ];
 
+  // Check if code contains any of these tags (case-insensitive duplicate check)
   commonTags.forEach((tag) => {
-    if (lowerCode.includes(tag) && !tags.includes(tag)) {
+    const tagLower = tag.toLowerCase();
+    // Check if tag is already in the list (case-insensitive)
+    const alreadyExists = tags.some(existingTag => existingTag.toLowerCase() === tagLower);
+    if (lowerCode.includes(tag) && !alreadyExists) {
       tags.push(tag);
     }
   });
