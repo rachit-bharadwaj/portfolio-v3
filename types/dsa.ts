@@ -9,4 +9,5 @@ export type DSAProblem = {
   language: string;
   platform?: string;
   link?: string;
+  problemUrl?: string;
 };

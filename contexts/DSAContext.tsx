@@ -37,15 +37,27 @@ export function DSAProvider({ children }: { children: ReactNode }) {
         const response = await fetch(`/api/dsa?t=${Date.now()}`, {
           cache: "no-store",
         });
+        const data = await response.json();
+        
         if (!response.ok) {
-          throw new Error("Failed to fetch problems");
+          throw new Error(data.message || data.error || "Failed to fetch problems");
         }
-        const problems = await response.json();
-        setAllProblems(problems);
-        setFilteredProblems(problems);
+        
+        // Check if response contains error
+        if (data.error) {
+          throw new Error(data.message || data.error);
+        }
+        
+        setAllProblems(data);
+        setFilteredProblems(data);
       } catch (err) {
         console.error("Error fetching DSA problems:", err);
-        setError("Failed to load problems. Please try again later.");
+        const errorMessage = err instanceof Error ? err.message : "Failed to load problems";
+        if (errorMessage.includes("rate limit")) {
+          setError("GitHub API rate limit exceeded. Please wait a moment and refresh, or contact the administrator to add a GitHub token.");
+        } else {
+          setError("Failed to load problems. Please try again later.");
+        }
         setAllProblems([]);
         setFilteredProblems([]);
       } finally {

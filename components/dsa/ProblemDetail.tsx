@@ -1,15 +1,52 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { DSAProblem } from "@/types/dsa";
-import { Code2, FileCode, Github, Tag } from "lucide-react";
+import { Code2, FileCode, Github, Tag, ExternalLink, Loader2 } from "lucide-react";
 import CodeEditor from "./CodeEditor";
+import Link from "next/link";
 
 interface ProblemDetailProps {
   problem: DSAProblem | null;
 }
 
+interface ProblemDetails {
+  description: string | null;
+  url: string;
+  message?: string;
+}
+
 export default function ProblemDetail({ problem }: ProblemDetailProps) {
+  const [problemDetails, setProblemDetails] = useState<ProblemDetails | null>(null);
+  const [isLoadingDetails, setIsLoadingDetails] = useState(false);
+  const [detailsError, setDetailsError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (problem?.problemUrl) {
+      setIsLoadingDetails(true);
+      setDetailsError(null);
+      
+      fetch(`/api/dsa/problem-details?url=${encodeURIComponent(problem.problemUrl)}`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (data.error) {
+            setDetailsError(data.message || "Failed to fetch problem details");
+          } else {
+            setProblemDetails(data);
+          }
+        })
+        .catch((err) => {
+          console.error("Error fetching problem details:", err);
+          setDetailsError("Failed to load problem description");
+        })
+        .finally(() => {
+          setIsLoadingDetails(false);
+        });
+    } else {
+      setProblemDetails(null);
+    }
+  }, [problem?.problemUrl]);
   if (!problem) {
     return (
       <div className="flex items-center justify-center h-full min-h-[400px]">
@@ -111,65 +148,157 @@ export default function ProblemDetail({ problem }: ProblemDetailProps) {
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-0">
         {/* Left: Problem Description */}
         <div className="flex flex-col min-h-0">
-          <div className="flex items-center gap-2 mb-4">
-            <FileCode className="w-5 h-5 text-purplish" />
-            <h2 className="text-xl font-semibold text-white">
-              Problem Description
-            </h2>
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-2">
+              <FileCode className="w-5 h-5 text-purplish" />
+              <h2 className="text-xl font-semibold text-white">
+                Problem Description
+              </h2>
+            </div>
+            {problem.problemUrl && (
+              <Link
+                href={problem.problemUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-3 py-1.5 text-sm text-purplish hover:text-purplish/80 hover:bg-purplish/10 rounded-lg transition-colors"
+              >
+                <span>View on {problem.platform}</span>
+                <ExternalLink className="w-4 h-4" />
+              </Link>
+            )}
           </div>
           <div className="flex-1 overflow-auto pr-4">
             <div className="bg-gradient-to-br from-dark-100/50 to-dark-100/30 backdrop-blur-sm rounded-2xl border border-gray-700/50 p-6 space-y-6">
-              <div className="text-gray-300 leading-relaxed space-y-4">
-                {problem.description.split(/\n\n+/).map((paragraph, idx) => {
-                  // Handle code blocks
-                  if (paragraph.trim().startsWith("```")) {
-                    const codeContent = paragraph.replace(/```/g, "").trim();
+              {isLoadingDetails ? (
+                <div className="flex flex-col items-center justify-center py-12">
+                  <Loader2 className="w-8 h-8 text-purplish animate-spin mb-3" />
+                  <p className="text-gray-400 text-sm">Loading problem description...</p>
+                </div>
+              ) : detailsError ? (
+                <div className="text-gray-400 space-y-4">
+                  <p className="text-sm">{detailsError}</p>
+                  {problem.problemUrl && (
+                    <Link
+                      href={problem.problemUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-purplish hover:text-purplish/80 text-sm"
+                    >
+                      <span>Visit problem page</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </Link>
+                  )}
+                  <div className="pt-4 border-t border-gray-700/50">
+                    <div className="text-gray-300 leading-relaxed space-y-4">
+                      {problem.description.split(/\n\n+/).map((paragraph, idx) => {
+                        if (paragraph.trim().startsWith("```")) {
+                          const codeContent = paragraph.replace(/```/g, "").trim();
+                          return (
+                            <pre
+                              key={idx}
+                              className="bg-[#1e1e1e] p-4 rounded-xl overflow-x-auto my-4 border border-gray-700/50 shadow-inner"
+                            >
+                              <code className="text-sm text-gray-200 font-mono whitespace-pre">
+                                {codeContent}
+                              </code>
+                            </pre>
+                          );
+                        }
+                        if (paragraph.trim().match(/^\*\*.*\*\*$/)) {
+                          return (
+                            <h3
+                              key={idx}
+                              className="font-bold text-white text-xl mb-3 mt-6 first:mt-0"
+                              dangerouslySetInnerHTML={{
+                                __html: paragraph.replace(/\*\*(.*?)\*\*/g, "$1"),
+                              }}
+                            />
+                          );
+                        }
+                        return (
+                          <div
+                            key={idx}
+                            className="leading-relaxed text-gray-300"
+                            dangerouslySetInnerHTML={{
+                              __html: paragraph
+                                .replace(
+                                  /\*\*(.*?)\*\*/g,
+                                  "<strong class='text-white font-semibold'>$1</strong>",
+                                )
+                                .replace(
+                                  /`([^`]+)`/g,
+                                  "<code class='bg-[#1e1e1e] px-2 py-1 rounded text-purplish text-sm font-mono border border-gray-700/50'>$1</code>",
+                                )
+                                .replace(/\n/g, "<br />"),
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              ) : problemDetails?.description ? (
+                <div
+                  className="text-gray-300 leading-relaxed prose prose-invert max-w-none"
+                  dangerouslySetInnerHTML={{
+                    __html: problemDetails.description
+                      .replace(/<script[\s\S]*?<\/script>/gi, "")
+                      .replace(/<style[\s\S]*?<\/style>/gi, "")
+                      .replace(/<a\s+href="([^"]+)"[^>]*>/gi, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-purplish hover:underline">')
+                      .replace(/<h([1-6])[^>]*>/gi, '<h$1 class="text-white font-bold mb-3 mt-4">')
+                      .replace(/<p[^>]*>/gi, '<p class="mb-3">')
+                      .replace(/<code[^>]*>/gi, '<code class="bg-[#1e1e1e] px-2 py-1 rounded text-purplish text-sm font-mono border border-gray-700/50">')
+                      .replace(/<pre[^>]*>/gi, '<pre class="bg-[#1e1e1e] p-4 rounded-xl overflow-x-auto my-4 border border-gray-700/50">'),
+                  }}
+                />
+              ) : (
+                <div className="text-gray-300 leading-relaxed space-y-4">
+                  {problem.description.split(/\n\n+/).map((paragraph, idx) => {
+                    if (paragraph.trim().startsWith("```")) {
+                      const codeContent = paragraph.replace(/```/g, "").trim();
+                      return (
+                        <pre
+                          key={idx}
+                          className="bg-[#1e1e1e] p-4 rounded-xl overflow-x-auto my-4 border border-gray-700/50 shadow-inner"
+                        >
+                          <code className="text-sm text-gray-200 font-mono whitespace-pre">
+                            {codeContent}
+                          </code>
+                        </pre>
+                      );
+                    }
+                    if (paragraph.trim().match(/^\*\*.*\*\*$/)) {
+                      return (
+                        <h3
+                          key={idx}
+                          className="font-bold text-white text-xl mb-3 mt-6 first:mt-0"
+                          dangerouslySetInnerHTML={{
+                            __html: paragraph.replace(/\*\*(.*?)\*\*/g, "$1"),
+                          }}
+                        />
+                      );
+                    }
                     return (
-                      <pre
+                      <div
                         key={idx}
-                        className="bg-[#1e1e1e] p-4 rounded-xl overflow-x-auto my-4 border border-gray-700/50 shadow-inner"
-                      >
-                        <code className="text-sm text-gray-200 font-mono whitespace-pre">
-                          {codeContent}
-                        </code>
-                      </pre>
-                    );
-                  }
-
-                  // Handle bold headers (like "**Example 1:**")
-                  if (paragraph.trim().match(/^\*\*.*\*\*$/)) {
-                    return (
-                      <h3
-                        key={idx}
-                        className="font-bold text-white text-xl mb-3 mt-6 first:mt-0"
+                        className="leading-relaxed text-gray-300"
                         dangerouslySetInnerHTML={{
-                          __html: paragraph.replace(/\*\*(.*?)\*\*/g, "$1"),
+                          __html: paragraph
+                            .replace(
+                              /\*\*(.*?)\*\*/g,
+                              "<strong class='text-white font-semibold'>$1</strong>",
+                            )
+                            .replace(
+                              /`([^`]+)`/g,
+                              "<code class='bg-[#1e1e1e] px-2 py-1 rounded text-purplish text-sm font-mono border border-gray-700/50'>$1</code>",
+                            )
+                            .replace(/\n/g, "<br />"),
                         }}
                       />
                     );
-                  }
-
-                  // Handle regular paragraphs with inline formatting
-                  return (
-                    <div
-                      key={idx}
-                      className="leading-relaxed text-gray-300"
-                      dangerouslySetInnerHTML={{
-                        __html: paragraph
-                          .replace(
-                            /\*\*(.*?)\*\*/g,
-                            "<strong class='text-white font-semibold'>$1</strong>",
-                          )
-                          .replace(
-                            /`([^`]+)`/g,
-                            "<code class='bg-[#1e1e1e] px-2 py-1 rounded text-purplish text-sm font-mono border border-gray-700/50'>$1</code>",
-                          )
-                          .replace(/\n/g, "<br />"),
-                      }}
-                    />
-                  );
-                })}
-              </div>
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
