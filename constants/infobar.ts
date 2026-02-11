@@ -1,7 +1,7 @@
 import { ContactInfo, SocialInfo } from "@/types/infobar";
 
 // icons
-import { Locate, Mail, Phone, FileText } from "lucide-react";
+import { FileText, Mail, Phone } from "lucide-react";
 import { FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 import { IoLogoGithub } from "react-icons/io5";
 
@@ -21,7 +21,7 @@ export const contactInfo: ContactInfo[] = [
   {
     label: "Resume",
     value: "View Resume",
-    href: "/resume.pdf",
+    href: "/Rachit Bharadwaj - Resume.pdf",
     Icon: FileText,
   },
 ];
