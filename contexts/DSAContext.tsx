@@ -33,7 +33,10 @@ export function DSAProvider({ children }: { children: ReactNode }) {
       try {
         setIsLoading(true);
         setError(null);
-        const response = await fetch("/api/dsa");
+        // Add timestamp to prevent browser caching
+        const response = await fetch(`/api/dsa?t=${Date.now()}`, {
+          cache: "no-store",
+        });
         if (!response.ok) {
           throw new Error("Failed to fetch problems");
         }

@@ -28,7 +28,7 @@ interface GitHubContent {
 // Cache for problems
 let problemsCache: any[] | null = null;
 let cacheTimestamp: number = 0;
-const CACHE_DURATION = 1000 * 60 * 60; // 1 hour
+const CACHE_DURATION = 1000 * 60 * 5; // 5 minutes (reduced for faster updates)
 
 async function fetchFromGitHub(path: string = ""): Promise<GitHubContent[]> {
   const url = `${GITHUB_API_BASE}/repos/${GITHUB_REPO}/contents/${path}?ref=main`;
@@ -36,7 +36,8 @@ async function fetchFromGitHub(path: string = ""): Promise<GitHubContent[]> {
     headers: {
       Accept: "application/vnd.github.v3+json",
     },
-    next: { revalidate: 3600 }, // Revalidate every hour
+    next: { revalidate: 300 }, // Revalidate every 5 minutes
+    cache: "no-store", // Always fetch fresh data from GitHub
   });
 
   if (!response.ok) {
@@ -60,7 +61,8 @@ async function fetchFileContent(file: GitHubContent): Promise<string> {
   // Fallback to download_url if content is not available
   if (file.download_url) {
     const response = await fetch(file.download_url, {
-      next: { revalidate: 3600 },
+      next: { revalidate: 300 },
+      cache: "no-store", // Always fetch fresh data
     });
     if (response.ok) {
       return response.text();
@@ -78,7 +80,7 @@ function parseProblemName(filename: string): string {
     .replace(/\b\w/g, (l) => l.toUpperCase());
 }
 
-function extractDifficulty(code: string): "Easy" | "Medium" | "Hard" {
+function extractDifficulty(code: string, filename?: string): "Easy" | "Medium" | "Hard" {
   // Extract difficulty from code comments
   // Supports patterns like:
   // - // Difficulty: Medium
@@ -96,6 +98,7 @@ function extractDifficulty(code: string): "Easy" | "Medium" | "Hard" {
     const match = code.match(pattern);
     if (match) {
       const difficulty = match[1]?.toLowerCase();
+      console.log(`[DSA API] Found difficulty "${difficulty}" in ${filename || "file"}`);
       if (difficulty === "easy") return "Easy";
       if (difficulty === "medium") return "Medium";
       if (difficulty === "hard") return "Hard";
@@ -103,6 +106,7 @@ function extractDifficulty(code: string): "Easy" | "Medium" | "Hard" {
   }
   
   // Default to Easy if no difficulty comment found
+  console.log(`[DSA API] No difficulty comment found in ${filename || "file"}, defaulting to Easy`);
   return "Easy";
 }
 
@@ -176,7 +180,7 @@ async function fetchProblems(): Promise<any[]> {
             const code = await fetchFileContent(file);
             const title = parseProblemName(file.name);
             const language = file.name.split(".").pop()?.toLowerCase() || "cpp";
-            const difficulty = extractDifficulty(code);
+            const difficulty = extractDifficulty(code, file.name);
             const tags = extractTagsFromCode(code, category.name);
 
             problems.push({
@@ -216,12 +220,22 @@ async function fetchProblems(): Promise<any[]> {
   }
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    // Check for cache-busting query parameter
+    const { searchParams } = new URL(request.url);
+    const forceRefresh = searchParams.get("refresh") === "true";
+    
+    if (forceRefresh) {
+      // Clear cache and force refresh
+      problemsCache = null;
+      cacheTimestamp = 0;
+    }
+    
     const problems = await fetchProblems();
     return NextResponse.json(problems, {
       headers: {
-        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+        "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600", // 5 min cache
       },
     });
   } catch (error) {
