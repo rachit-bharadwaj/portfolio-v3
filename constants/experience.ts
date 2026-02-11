@@ -1,5 +1,5 @@
-import { ExperienceProps } from "@/types/experience";
 import { homeIcons } from "@/public/icons";
+import { ExperienceProps } from "@/types/experience";
 
 const {
   aws,
@@ -17,6 +17,52 @@ const {
 } = homeIcons;
 
 export const industryExperience: ExperienceProps[] = [
+  {
+    title: "Full-Stack Web Developer",
+    company: "Go To Market Labs",
+    location: "Gurugram, Haryana",
+    duration: "February 2026 - Present",
+    description:
+      "As a Full-Stack Developer at Go To Market Labs, I build and improve web applications, dashboards, landing pages, and internal tools for internal and client projects, developing frontend and backend features, integrating APIs and databases, fixing bugs, optimizing performance and UX.",
+
+    technologies: [
+      {
+        id: 1,
+        icon: react,
+        name: "React.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: firebase,
+        name: "Firebase",
+      },
+      {
+        id: 5,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 6,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 7,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 8,
+        icon: express,
+        name: "Express.js",
+      },
+    ],
+  },
   {
     title: "Software Engineer",
     company: "ZeddLabz",
