@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { ProblemDetail } from "@/components/dsa";
 import { DSAProblem } from "@/types/dsa";
 import { notFound } from "next/navigation";
-import Link from "next/link";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 
 interface ProblemPageProps {
   params: Promise<{ id: string }>;
@@ -63,14 +62,7 @@ export default function ProblemPage({ params }: ProblemPageProps) {
   }
 
   return (
-    <div className="page">
-      <Link
-        href="/dsa"
-        className="inline-flex items-center gap-2 text-purplish hover:text-purplish/80 transition-colors mb-6"
-      >
-        <ArrowLeft className="w-4 h-4" />
-        <span>Back to Problems</span>
-      </Link>
+    <div className="py-6 flex flex-col gap-6">
       <ProblemDetail problem={problem} />
     </div>
   );
