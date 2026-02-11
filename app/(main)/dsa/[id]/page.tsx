@@ -74,7 +74,7 @@ export default function ProblemPage({ params }: ProblemPageProps) {
           <Code2 className="w-16 h-16 text-gray-600 mb-4" />
           <h2 className="text-2xl font-bold text-white mb-2">Problem Not Found</h2>
           <p className="text-gray-400 mb-4">
-            The problem you're looking for doesn't exist or couldn't be loaded.
+            The problem you&apos;re looking for doesn&apos;t exist or couldn&apos;t be loaded.
           </p>
           <Link
             href="/dsa"

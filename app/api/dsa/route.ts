@@ -3,14 +3,6 @@ import { NextResponse } from "next/server";
 const GITHUB_REPO = "rachit-bharadwaj/DSA";
 const GITHUB_API_BASE = "https://api.github.com";
 
-interface GitHubFile {
-  name: string;
-  path: string;
-  type: "file" | "dir";
-  download_url?: string;
-  sha: string;
-}
-
 interface GitHubContent {
   name: string;
   path: string;

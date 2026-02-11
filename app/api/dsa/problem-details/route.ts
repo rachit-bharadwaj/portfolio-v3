@@ -54,7 +54,7 @@ export async function GET(request: Request) {
               const data = JSON.parse(jsonMatch[1]);
               description = data.content || data.contentHtml || data.question || "";
               if (description) break;
-            } catch (e) {
+            } catch {
               // Continue to next script
             }
           }
