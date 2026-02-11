@@ -1,7 +1,7 @@
 import { NavItem } from "@/types/navbar";
 
 // icons
-import { BriefcaseBusiness, Dock, Podcast } from "lucide-react";
+import { BriefcaseBusiness, Dock, Podcast, Code } from "lucide-react";
 
 export const navItems: NavItem[] = [
   {
@@ -18,5 +18,10 @@ export const navItems: NavItem[] = [
     name: "Blogs",
     href: "/blogs",
     Icon: Podcast,
+  },
+  {
+    name: "DSA",
+    href: "/dsa",
+    Icon: Code,
   },
 ];
