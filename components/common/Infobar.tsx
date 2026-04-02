@@ -57,7 +57,8 @@ export default function Infobar() {
     <section
       className={cn(
         "bg-primary rounded-xl border-gray-700 border flex flex-col gap-7 lg:h-full overflow-y-auto overflow-x-hidden transition-all duration-300 relative",
-        isCollapsed ? "p-3 w-fit" : "p-5 w-fit"
+        "p-5 w-full lg:w-fit",
+        isCollapsed && "lg:p-3 lg:w-fit"
       )}
     >
       {/* Toggle Button */}
@@ -73,112 +74,116 @@ export default function Infobar() {
         )}
       </button>
 
-      {/* Collapsed View */}
-      {isCollapsed ? (
-        <div className="flex flex-col gap-5 items-center">
-          {/* Avatar */}
-          <Link href="/" className="bg-dark-100 rounded-xl w-16 aspect-square p-2">
+      {/* Collapsed View (Desktop only) */}
+      <div className={cn(
+        "hidden lg:flex flex-col gap-5 items-center",
+        !isCollapsed && "lg:hidden"
+      )}>
+        {/* Avatar */}
+        <Link href="/" className="bg-dark-100 rounded-xl w-16 aspect-square p-2">
+          <Image
+            src={images.me3}
+            alt="avatar"
+            width={500}
+            height={500}
+            className="h-fit w-full rounded-xl"
+          />
+        </Link>
+
+        {/* Contact Icons */}
+        <div className="flex flex-col gap-3">
+          {contactInfo.map(({ Icon, href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              target="_blank"
+              className="bg-purplish/10 p-2 rounded-xl hover:bg-purplish/20 transition-all duration-300"
+              title={label}
+            >
+              {Icon && <Icon className="text-purplish h-5 w-5" />}
+            </Link>
+          ))}
+        </div>
+
+        <hr className="hr w-full" />
+
+        {/* Social Icons */}
+        <div className="flex flex-col gap-3">
+          {socialInfo.map(({ Icon, href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              target="_blank"
+              className="bg-dark-100 p-2 rounded-xl hover:scale-110 transition-all duration-300"
+              title={label}
+            >
+              {Icon && <Icon className="h-5 w-5" />}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {/* Expanded View (Mobile always, Desktop when expanded) */}
+      <div className={cn(
+        "flex flex-col gap-7",
+        isCollapsed && "lg:hidden"
+      )}>
+        {/* upper row of objects */}
+        <div className="flex items-center gap-5 lg:flex-col lg:items-start">
+          <Link href="/" className="bg-dark-100 rounded-xl w-36 aspect-square p-2 flex-shrink-0">
             <Image
               src={images.me3}
               alt="avatar"
               width={500}
               height={500}
-              className="h-fit w-full rounded-xl"
+              className="h-full w-full object-cover rounded-xl"
             />
           </Link>
 
-          {/* Contact Icons */}
-          <div className="flex flex-col gap-3">
-            {contactInfo.map(({ Icon, href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                target="_blank"
-                className="bg-purplish/10 p-2 rounded-xl hover:bg-purplish/20 transition-all duration-300"
-                title={label}
-              >
-                {Icon && <Icon className="text-purplish h-5 w-5" />}
-              </Link>
-            ))}
-          </div>
-
-          <hr className="hr w-full" />
-
-          {/* Social Icons */}
-          <div className="flex flex-col gap-3">
-            {socialInfo.map(({ Icon, href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                target="_blank"
-                className="bg-dark-100 p-2 rounded-xl hover:scale-110 transition-all duration-300"
-                title={label}
-              >
-                {Icon && <Icon className="h-5 w-5" />}
-              </Link>
-            ))}
+          <div className="flex flex-col gap-2">
+            <div className="text-3xl font-bold md:text-4xl lg:text-5xl">
+              Rachit <span className="text-purplish">Bharadwaj</span>
+            </div>
+            <span className="badge w-fit">Software Engineer</span>
           </div>
         </div>
-      ) : (
-        <>
-          {/* Expanded View */}
-          {/* upper row of objects */}
-          <div className="flex items-center gap-5 lg:flex-col lg:items-start">
-            <Link href="/" className="bg-dark-100 rounded-xl w-36 aspect-square p-2">
-              <Image
-                src={images.me3}
-                alt="avatar"
-                width={500}
-                height={500}
-                className="h-fit w-full rounded-xl"
-              />
-            </Link>
 
-            <div className="flex flex-col gap-2">
-              <div className="text-4xl font-bold lg:text-5xl">
-                Rachit <span className="text-purplish">Bharadwaj</span>
+        <hr className="hr" />
+
+        {/* middle row of objects */}
+        <div className="flex flex-col gap-3 lg:gap-7">
+          {contactInfo.map(({ label, value, Icon, href }) => (
+            <div key={label} className="flex gap-5 items-center">
+              <div className="bg-purplish/10 p-2 rounded-xl">
+                {Icon && <Icon className="text-purplish" />}
               </div>
-              <span className="badge w-fit">Software Engineer</span>
+
+              <div>
+                <p className="uppercase text-sm text-gray-500">{label}</p>
+                <Link target="_blank" href={href} className="hover:text-purplish transition-all">
+                  {value}
+                </Link>
+              </div>
             </div>
-          </div>
+          ))}
+        </div>
 
-          <hr className="hr" />
+        <hr className="hr" />
 
-          {/* middle row of objects */}
-          <div className="flex flex-col gap-3 lg:gap-7">
-            {contactInfo.map(({ label, value, Icon, href }) => (
-              <div key={label} className="flex gap-5 items-center">
-                <div className="bg-purplish/10 p-2 rounded-xl">
-                  {Icon && <Icon className="text-purplish" />}
-                </div>
-
-                <div>
-                  <p className="uppercase text-sm text-gray-500">{label}</p>
-                  <Link target="_blank" href={href}>
-                    {value}
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <hr className="hr" />
-
-          {/* middle row of objects */}
-          <div className="flex gap-3">
-            {socialInfo.map(({ Icon, href }) => (
-              <Link
-                key={href}
-                href={href}
-                target="_blank"
-                className="bg-dark-100 p-2 rounded-xl hover:scale-110 transition-all duration-300"
-              >
-                {Icon && <Icon className="h-7 w-7" />}
-              </Link>
-            ))}
-          </div>
-        </>
-      )}
+        {/* social icons row */}
+        <div className="flex gap-3">
+          {socialInfo.map(({ Icon, href }) => (
+            <Link
+              key={href}
+              href={href}
+              target="_blank"
+              className="bg-dark-100 p-2 rounded-xl hover:scale-110 transition-all duration-300"
+            >
+              {Icon && <Icon className="h-7 w-7" />}
+            </Link>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
