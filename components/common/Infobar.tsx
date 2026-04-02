@@ -1,20 +1,20 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
 import { contactInfo, socialInfo } from "@/constants/infobar";
+import { cn } from "@/lib/utils";
 import { images } from "@/public/images";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 
 export default function Infobar() {
   const pathname = usePathname();
   const isDsaPage = pathname === "/dsa";
   const prevPathnameRef = useRef<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
-  
+
   // Initialize state - start with a consistent default (false) to avoid hydration mismatch
   const [isCollapsed, setIsCollapsed] = useState(false);
 
@@ -33,10 +33,10 @@ export default function Infobar() {
   // Auto-collapse when navigating TO DSA page (not when already on it)
   useEffect(() => {
     if (!isMounted) return;
-    
+
     const prevPathname = prevPathnameRef.current;
     prevPathnameRef.current = pathname;
-    
+
     // Only auto-collapse if we're navigating TO DSA page from another page
     if (isDsaPage && prevPathname !== null && prevPathname !== "/dsa") {
       setIsCollapsed(true);
@@ -58,7 +58,7 @@ export default function Infobar() {
       className={cn(
         "bg-primary rounded-xl border-gray-700 border flex flex-col gap-7 lg:h-full overflow-y-auto overflow-x-hidden transition-all duration-300 relative",
         "p-5 w-full lg:w-fit",
-        isCollapsed && "lg:p-3 lg:w-fit"
+        isCollapsed && "lg:p-3 lg:w-fit",
       )}
     >
       {/* Toggle Button */}
@@ -75,12 +75,17 @@ export default function Infobar() {
       </button>
 
       {/* Collapsed View (Desktop only) */}
-      <div className={cn(
-        "hidden lg:flex flex-col gap-5 items-center",
-        !isCollapsed && "lg:hidden"
-      )}>
+      <div
+        className={cn(
+          "hidden lg:flex flex-col gap-5 items-center",
+          !isCollapsed && "lg:hidden",
+        )}
+      >
         {/* Avatar */}
-        <Link href="/" className="bg-dark-100 rounded-xl w-16 aspect-square p-2">
+        <Link
+          href="/"
+          className="bg-dark-100 rounded-xl w-16 aspect-square p-2"
+        >
           <Image
             src={images.me3}
             alt="avatar"
@@ -124,13 +129,13 @@ export default function Infobar() {
       </div>
 
       {/* Expanded View (Mobile always, Desktop when expanded) */}
-      <div className={cn(
-        "flex flex-col gap-7",
-        isCollapsed && "lg:hidden"
-      )}>
+      <div className={cn("flex flex-col gap-7", isCollapsed && "lg:hidden")}>
         {/* upper row of objects */}
         <div className="flex items-center gap-5 lg:flex-col lg:items-start">
-          <Link href="/" className="bg-dark-100 rounded-xl w-36 aspect-square p-2 flex-shrink-0">
+          <Link
+            href="/"
+            className="bg-dark-100 rounded-xl w-36 aspect-square p-2 flex-shrink-0"
+          >
             <Image
               src={images.me3}
               alt="avatar"
@@ -160,7 +165,11 @@ export default function Infobar() {
 
               <div>
                 <p className="uppercase text-sm text-gray-500">{label}</p>
-                <Link target="_blank" href={href} className="hover:text-purplish transition-all">
+                <Link
+                  target="_blank"
+                  href={href}
+                  className="hover:text-purplish transition-all"
+                >
                   {value}
                 </Link>
               </div>
