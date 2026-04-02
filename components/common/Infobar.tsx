@@ -74,8 +74,8 @@ export default function Infobar() {
           onClick={toggleCollapse}
           className={cn(
             "absolute z-20 bg-purplish hover:bg-purplish/80 p-1.5 rounded-full border border-gray-700 transition-all duration-300 flex items-center justify-center",
-            "lg:-right-3 lg:top-5", // Desktop position
-            "right-4 top-[50%] -translate-y-[50%] lg:hidden", // Mobile position - center vertically in current height
+            "right-4 top-[50%] -translate-y-[50%]", // Center vertically on mobile header
+            "lg:-right-3 lg:top-5 lg:translate-y-0", // Position on right edge for desktop sidebar
           )}
           aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
