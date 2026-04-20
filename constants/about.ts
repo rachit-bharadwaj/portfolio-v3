@@ -58,6 +58,8 @@ export const {
   dart,
   typescript,
   javascript,
+  go,
+  rust,
 
   // web-frontend
   next,
@@ -121,6 +123,14 @@ export const skills: SkillCardProps[] = [
       {
         icon: dart,
         name: "Dart",
+      },
+      {
+        icon: go,
+        name: "Go",
+      },
+      {
+        icon: rust,
+        name: "Rust",
       },
     ],
   },
