@@ -15,19 +15,22 @@ export default function PortfolioPage() {
     <div className="page">
       <SearchProjects />
 
-      {filteredProfessionalProjects.length > 0 && (
-        <ProfessionalProjects projects={filteredProfessionalProjects} />
-      )}
-
       {filteredPersonalProjects.length > 0 && (
         <PersonalProjects projects={filteredPersonalProjects} />
       )}
 
-      {filteredPersonalProjects.length === 0 && filteredProfessionalProjects.length === 0 && (
-        <div className="text-center py-10">
-          <p className="text-gray-400">No projects found matching your search.</p>
-        </div>
+      {filteredProfessionalProjects.length > 0 && (
+        <ProfessionalProjects projects={filteredProfessionalProjects} />
       )}
+
+      {filteredPersonalProjects.length === 0 &&
+        filteredProfessionalProjects.length === 0 && (
+          <div className="text-center py-10">
+            <p className="text-gray-400">
+              No projects found matching your search.
+            </p>
+          </div>
+        )}
     </div>
   );
 }

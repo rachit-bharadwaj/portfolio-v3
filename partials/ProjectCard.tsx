@@ -23,7 +23,7 @@ export default function ProjectCard({
   github,
 }: ProjectsProps) {
   return (
-    <div className="gap-3 card-container justify-between w-full lg:w-auto md:max-w-[30rem]">
+    <div className="gap-3 card-container justify-between w-full lg:w-auto md:max-w-[25rem]">
       <div>
         <div className="flex justify-between gap-5">
           <p className="text-xl font-bold">{title}</p>
