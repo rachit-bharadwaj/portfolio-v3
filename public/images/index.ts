@@ -10,9 +10,11 @@ import aabuilder from "./portfolio/aabuilder.png";
 import chatox from "./portfolio/chatox.webp";
 import devog from "./portfolio/devog.webp";
 import harbor from "./portfolio/harbor.png";
+import miniCRM from "./portfolio/mini-crm.png";
 import nextStarter from "./portfolio/next-starter.png";
 import simpleImageUploader from "./portfolio/simple-image-uploader.webp";
 import todoApp from "./portfolio/todo.webp";
+import tsBackendStarter from "./portfolio/ts-backend-starter.png";
 import vbspu2 from "./portfolio/vbspu2.webp";
 import weatherAppMobile from "./portfolio/weather-app-mobile.jpg";
 import weatherApp from "./portfolio/weather.webp";
@@ -51,6 +53,8 @@ export const portfolioImages = {
   nextStarter,
   harbor,
   aabuilder,
+  tsBackendStarter,
+  miniCRM,
 
   // professional projects
   brekrr,

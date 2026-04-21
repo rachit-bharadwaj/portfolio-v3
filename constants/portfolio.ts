@@ -35,6 +35,8 @@ const {
   weatherAppMobile,
   harbor,
   aabuilder,
+  tsBackendStarter,
+  miniCRM,
 
   // professional projects
   aamdhane,
@@ -118,14 +120,14 @@ export const personalProjects: ProjectsProps[] = [
     ],
   },
   {
-    title: "Devog",
+    title: "Mini CRM",
     category: "Web",
-    subtitle: "Fullstack blog app",
+    subtitle: "Fullstack CRM Application",
     description:
-      "This blogging web-app leverages primarily Next.js, Tailwind CSS, MongoDB and more technologies. This robust platform offers full functionality for reading and creating blogs, featuring a user-friendly WYSIWYG text editor.",
-    image: devog,
-    link: "https://devog.vercel.app",
-    github: "https://github.com/rachit-bharadwaj/devog",
+      "A full-stack Customer Relationship Management (CRM) application built with the MERN stack (MongoDB, Express.js, React.js, Node.js).",
+    image: miniCRM,
+    link: "https://minicrm.rachitbharadwaj.in",
+    github: "https://github.com/rachit-bharadwaj/mini-crm",
     technologies: [
       {
         id: 1,
@@ -140,12 +142,59 @@ export const personalProjects: ProjectsProps[] = [
       {
         id: 3,
         icon: mongoDB,
-        name: "MongoDB",
+        name: "Mongo DB",
       },
       {
         id: 4,
         icon: tailwind,
         name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 6,
+        icon: express,
+        name: "Express.js",
+      },
+    ],
+  },
+  {
+    title: "TS Backend Starter",
+    category: "Package",
+    subtitle: "NPM package for backend template",
+    description:
+      "CLI to scaffold a production-ready TypeScript backend from the template/ in this package. Instantly bootstrap an Express + TypeScript project with sensible defaults, scripts, and folder structure.",
+    image: tsBackendStarter,
+    link: "https://www.npmjs.com/package/ts-backend-starter",
+    github: "https://github.com/rachit-bharadwaj/ts-backend-starter",
+    technologies: [
+      {
+        id: 1,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 2,
+        icon: postgres,
+        name: "PostgreSQL",
+      },
+      {
+        id: 3,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 4,
+        icon: express,
+        name: "Express.js",
+      },
+      {
+        id: 5,
+        icon: mongoDB,
+        name: "Mongo DB",
       },
     ],
   },
@@ -171,27 +220,7 @@ export const personalProjects: ProjectsProps[] = [
       },
     ],
   },
-  {
-    title: "Weather App - Mobile",
-    category: "Mobile",
-    subtitle: "Flutter weather app",
-    description:
-      "This is a simple weather app built using Flutter that allows users to get real-time weather forecasts for any location. Users can input their desired city, and the app will display the current weather conditions, hourly forecasts, and additional weather information.",
-    image: weatherAppMobile,
-    github: "https://github.com/rachit-bharadwaj/weather_app_flutter",
-    technologies: [
-      {
-        id: 1,
-        icon: flutter,
-        name: "Flutter",
-      },
-      {
-        id: 2,
-        icon: dart,
-        name: "Dart",
-      },
-    ],
-  },
+
   {
     title: "Chatox",
     category: "Web",
@@ -226,6 +255,59 @@ export const personalProjects: ProjectsProps[] = [
         id: 5,
         icon: tailwind,
         name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "Devog",
+    category: "Web",
+    subtitle: "Fullstack blog app",
+    description:
+      "This blogging web-app leverages primarily Next.js, Tailwind CSS, MongoDB and more technologies. This robust platform offers full functionality for reading and creating blogs, featuring a user-friendly WYSIWYG text editor.",
+    image: devog,
+    link: "https://devog.vercel.app",
+    github: "https://github.com/rachit-bharadwaj/devog",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "Weather App - Mobile",
+    category: "Mobile",
+    subtitle: "Flutter weather app",
+    description:
+      "This is a simple weather app built using Flutter that allows users to get real-time weather forecasts for any location. Users can input their desired city, and the app will display the current weather conditions, hourly forecasts, and additional weather information.",
+    image: weatherAppMobile,
+    github: "https://github.com/rachit-bharadwaj/weather_app_flutter",
+    technologies: [
+      {
+        id: 1,
+        icon: flutter,
+        name: "Flutter",
+      },
+      {
+        id: 2,
+        icon: dart,
+        name: "Dart",
       },
     ],
   },
