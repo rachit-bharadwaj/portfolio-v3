@@ -4,9 +4,11 @@ import cpp from "./home/cpp.svg";
 import dart from "./home/dart.svg";
 import docker from "./home/docker.svg";
 import dynamoDB from "./home/dynamoDB.svg";
+import electron from "./home/electron.svg";
 import expo from "./home/expo.svg";
 import express from "./home/express.svg";
 import firebase from "./home/firebase.svg";
+import fltk from "./home/fltk.png";
 import flutter from "./home/flutter.svg";
 import git from "./home/git.svg";
 import go from "./home/go.svg";
@@ -39,6 +41,8 @@ export const homeIcons = {
   go,
   rust,
   dart,
+  electron,
+  fltk,
   cpp,
   docker,
   express,

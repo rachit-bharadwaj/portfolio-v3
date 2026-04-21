@@ -6,8 +6,10 @@ import me from "./home/me.jpg";
 import me3 from "./common/me.jpg";
 
 // portfolio --- personal projects
+import aabuilder from "./portfolio/aabuilder.png";
 import chatox from "./portfolio/chatox.webp";
 import devog from "./portfolio/devog.webp";
+import harbor from "./portfolio/harbor.png";
 import nextStarter from "./portfolio/next-starter.png";
 import simpleImageUploader from "./portfolio/simple-image-uploader.webp";
 import todoApp from "./portfolio/todo.webp";
@@ -17,13 +19,13 @@ import weatherApp from "./portfolio/weather.webp";
 
 // portfolio --- professional projects
 import aamdhane from "./portfolio/aamdhane.png";
+import beeechoo from "./portfolio/beeechoo.png";
 import brekrr from "./portfolio/brekrr.png";
 import cholaChariots from "./portfolio/chola-chariots.png";
-import teleEssi from "./portfolio/tele-essi.png";
-import usq from "./portfolio/usq.png";
-import beeechoo from "./portfolio/beeechoo.png";
 import scraptocash from "./portfolio/scraptocash.png";
 import sds from "./portfolio/sds.png";
+import teleEssi from "./portfolio/tele-essi.png";
+import usq from "./portfolio/usq.png";
 
 // blogs
 import asyncflowAndEventloop from "./blogs/asyncflow-and-eventloop.png";
@@ -47,6 +49,8 @@ export const portfolioImages = {
   todoApp,
   weatherAppMobile,
   nextStarter,
+  harbor,
+  aabuilder,
 
   // professional projects
   brekrr,

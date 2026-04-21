@@ -20,6 +20,8 @@ const {
   socketIO,
   tailwind,
   typescript,
+  electron,
+  fltk,
 } = homeIcons;
 
 const {
@@ -31,6 +33,8 @@ const {
   todoApp,
   nextStarter,
   weatherAppMobile,
+  harbor,
+  aabuilder,
 
   // professional projects
   aamdhane,
@@ -44,6 +48,75 @@ const {
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
+  {
+    title: "AABuilder",
+    category: "Desktop",
+    subtitle: "React Native build automation tool",
+    description:
+      "AABuilder is a desktop tool built with Electron that simplifies making React Native APK and AAB builds.",
+    image: aabuilder,
+    link: "https://github.com/rachit-bharadwaj/AABuilder/releases/tag/v1.0.0",
+    github: "https://github.com/rachit-bharadwaj/AABuilder",
+    technologies: [
+      {
+        id: 1,
+        icon: electron,
+        name: "Electron",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: typescript,
+        name: "TypeScript",
+      },
+    ],
+  },
+  {
+    title: "Harbor",
+    category: "Web",
+    subtitle: "HRMS software",
+    description:
+      "A production-ready, full-stack HRMS that handles your entire workforce lifecycle — from onboarding and attendance to payroll and performance.",
+    image: harbor,
+    link: "https://harbor.rachitbharadwaj.in",
+    github: "https://github.com/rachit-bharadwaj/hrms",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: postgres,
+        name: "PostgreSQL",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 6,
+        icon: express,
+        name: "Express.js",
+      },
+    ],
+  },
   {
     title: "Devog",
     category: "Web",

@@ -94,6 +94,10 @@ export const {
   firebase,
   prometheus,
   grafana,
+
+  // desktop
+  electron,
+  fltk,
 } = homeIcons;
 
 export const skills: SkillCardProps[] = [
@@ -177,6 +181,19 @@ export const skills: SkillCardProps[] = [
       {
         icon: socketIO,
         name: "Socket.IO",
+      },
+    ],
+  },
+  {
+    title: "Desktop Development",
+    icons: [
+      {
+        icon: electron,
+        name: "Electron",
+      },
+      {
+        icon: fltk,
+        name: "FLTK",
       },
     ],
   },
