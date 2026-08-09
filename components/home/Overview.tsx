@@ -31,7 +31,7 @@ export default function Overview() {
         alt="me"
         width={500}
         height={500}
-        className="rounded-xl h-80 w-fit"
+        className="rounded-xl h-96 lg:h-[400px] w-auto object-cover"
       />
       <div className="flex flex-col gap-5 lg:flex-col-reverse">
         <p>
