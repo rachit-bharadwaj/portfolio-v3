@@ -10,6 +10,7 @@ import { MdOutlineAccessTime } from "react-icons/md";
 export default function ExperienceCard({
   title,
   company,
+  employmentType,
   location,
   duration,
   description,
@@ -22,7 +23,14 @@ export default function ExperienceCard({
         <div className="flex justify-between items-start gap-3">
           <div>
             <p className="text-xl font-bold">{title}</p>
-            <p className="text-sm text-gray-500">{company}</p>
+            <p className="text-sm text-gray-500">
+              {company}
+              {employmentType && (
+                <span className="ml-2 text-xs px-2 py-0.5 rounded bg-gray-800 text-gray-400 border border-gray-700 inline-block">
+                  {employmentType}
+                </span>
+              )}
+            </p>
           </div>
           <div className="flex flex-col items-end">
             {location && (

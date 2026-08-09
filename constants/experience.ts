@@ -20,6 +20,7 @@ export const industryExperience: ExperienceProps[] = [
   {
     title: "Software Engineer",
     company: "Canaco Technologies",
+    employmentType: "Full-Time",
     location: "Remote",
     duration: "August 2025 - Present",
     description:
@@ -60,6 +61,7 @@ export const industryExperience: ExperienceProps[] = [
   {
     title: "Full-Stack Web Developer",
     company: "Go To Market Labs",
+    employmentType: "Internship",
     location: "Gurugram, Haryana",
     duration: "February 2026 - April 2026",
     description:
@@ -106,6 +108,7 @@ export const industryExperience: ExperienceProps[] = [
   {
     title: "Software Engineer",
     company: "ZeddLabz",
+    employmentType: "Full-Time",
     location: "Bengaluru, Karnataka",
     duration: "July 2024 - August 2025",
     description:
@@ -151,6 +154,7 @@ export const industryExperience: ExperienceProps[] = [
   {
     title: "Full-Stack Web Developer Intern",
     company: "CodeXcelerate",
+    employmentType: "Internship",
     location: "Ludhiana, Punjab",
     duration: "February 2024 - June 2024",
     description:
@@ -192,6 +196,7 @@ export const industryExperience: ExperienceProps[] = [
   {
     title: "Web Developer Intern",
     company: "ELVDRIVE",
+    employmentType: "Internship",
     location: "Noida, Uttar Pradesh",
     duration: "May 2023 - October 2023",
     description:

@@ -3,6 +3,7 @@ import { StaticImageData } from "next/image";
 export type ExperienceProps = {
   title: string;
   company: string;
+  employmentType?: string;
   location?: string;
   duration?: string;
   description: string;
