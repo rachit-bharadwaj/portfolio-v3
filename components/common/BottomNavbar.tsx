@@ -11,7 +11,7 @@ export default function BottomNavbar() {
   const path = usePathname();
 
   return (
-    <nav className="fixed bottom-0 w-full p-1 lg:hidden">
+    <nav className="fixed bottom-0 w-full p-1 lg:hidden z-50">
       <div className="bg-glass bg-primary/70 p-3 rounded-xl border border-gray-700 flex items-center justify-evenly gap-3">
         {navItems.map(({ Icon, href, name }) => (
           <Link key={name} href={href}>
