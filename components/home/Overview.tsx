@@ -1,13 +1,29 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 // locals
-import { overviewCards } from "@/constants/about";
+import { overviewCards as initialOverviewCards } from "@/constants/about";
 import { homeImages } from "@/public/images";
+import { calculateTotalExperience } from "@/lib/utils";
 
 // partials
 import { OverviewCard } from "@/partials";
 
 export default function Overview() {
+  const [cards, setCards] = useState(initialOverviewCards);
+
+  useEffect(() => {
+    setCards((prevCards) =>
+      prevCards.map((card) =>
+        card.title === "Experience"
+          ? { ...card, value: `${calculateTotalExperience()}+` }
+          : card
+      )
+    );
+  }, []);
+
   return (
     <section className="flex items-center flex-col gap-5 lg:flex-row lg:gap-10">
       <Image
@@ -30,7 +46,7 @@ export default function Overview() {
         </p>
 
         <div className="flex flex-wrap gap-5 justify-evenly lg:justify-normal">
-          {overviewCards.map(({ Icon, title, value, href }) => (
+          {cards.map(({ Icon, title, value, href }) => (
             <OverviewCard
               key={title}
               Icon={Icon}
@@ -44,3 +60,4 @@ export default function Overview() {
     </section>
   );
 }
+
