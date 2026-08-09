@@ -14,7 +14,7 @@ import { calculateTotalExperience, calculateTotalProjects } from "@/lib/utils";
 export const overviewCards: OverviewCardProps[] = [
   {
     title: "Experience",
-    value: `${calculateTotalExperience()}+`,
+    value: calculateTotalExperience(),
     Icon: BriefcaseBusiness,
     href: "/experience",
   },

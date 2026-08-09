@@ -18,7 +18,7 @@ export default function Overview() {
     setCards((prevCards) =>
       prevCards.map((card) =>
         card.title === "Experience"
-          ? { ...card, value: `${calculateTotalExperience()}+` }
+          ? { ...card, value: calculateTotalExperience() }
           : card
       )
     );

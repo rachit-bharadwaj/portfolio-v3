@@ -77,7 +77,7 @@ export const calculateTotalExperience = (): string => {
   });
 
   const years = (totalMonths / 12).toFixed(1);
-  return `${years} ${parseFloat(years) === 1 ? "year" : "years"}`;
+  return `${years}+ ${parseFloat(years) === 1 ? "year" : "years"}`;
 };
 
 // Calculate total projects
