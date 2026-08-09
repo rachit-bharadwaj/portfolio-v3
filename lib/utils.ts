@@ -64,13 +64,13 @@ const calculateMonths = (startDate: string, endDate: string): number => {
   return totalMonths;
 };
 
-// Calculate total experience in years
+// Calculate total experience in years (Full-Time only)
 export const calculateTotalExperience = (): string => {
   let totalMonths = 0;
 
-  // Add industry experience
+  // Add industry experience (only full-time)
   industryExperience.forEach((exp: ExperienceProps) => {
-    if (exp.duration) {
+    if (exp.duration && exp.employmentType === "Full-Time") {
       const [start, end] = exp.duration.split(" - ");
       totalMonths += calculateMonths(start, end);
     }
