@@ -18,10 +18,50 @@ const {
 
 export const industryExperience: ExperienceProps[] = [
   {
+    title: "Software Engineer",
+    company: "Canaco Technologies",
+    location: "Remote",
+    duration: "August 2025 - Present",
+    description:
+      "Built and delivered full-stack web and mobile applications using Next.js, React.js, Node.js, MongoDB, PostgreSQL, and AWS. My work spans frontend development, backend API design, third-party integrations, payment gateways, cloud storage, deployment, production releases, and troubleshooting.",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: react,
+        name: "React.js",
+      },
+      {
+        id: 3,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 4,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        id: 5,
+        icon: postgres,
+        name: "PostgreSQL",
+      },
+      {
+        id: 6,
+        icon: aws,
+        name: "AWS",
+      },
+    ],
+  },
+  {
     title: "Full-Stack Web Developer",
     company: "Go To Market Labs",
     location: "Gurugram, Haryana",
-    duration: "February 2026 - Present",
+    duration: "February 2026 - April 2026",
     description:
       "As a Full-Stack Developer at Go To Market Labs, I build and improve web applications, dashboards, landing pages, and internal tools for internal and client projects, developing frontend and backend features, integrating APIs and databases, fixing bugs, optimizing performance and UX.",
 
