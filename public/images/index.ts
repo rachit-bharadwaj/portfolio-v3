@@ -1,7 +1,7 @@
 import avatar from "./common/avatar.png";
 import me2 from "./common/me.png";
 
-import me from "./home/me.jpg";
+import me from "./home/me.png";
 
 import me3 from "./common/me.jpg";
 
