@@ -9,6 +9,7 @@ import me3 from "./common/me.jpg";
 import aabuilder from "./portfolio/aabuilder.png";
 import chatox from "./portfolio/chatox.webp";
 import devog from "./portfolio/devog.webp";
+import gitcon from "./portfolio/gitcon.png";
 import harbor from "./portfolio/harbor.png";
 import miniCRM from "./portfolio/mini-crm.png";
 import nextStarter from "./portfolio/next-starter.png";
@@ -18,13 +19,11 @@ import tsBackendStarter from "./portfolio/ts-backend-starter.png";
 import vbspu2 from "./portfolio/vbspu2.webp";
 import weatherAppMobile from "./portfolio/weather-app-mobile.jpg";
 import weatherApp from "./portfolio/weather.webp";
-import gitcon from "./portfolio/gitcon.png";
 
 // portfolio --- professional projects
-import aamdhane from "./portfolio/aamdhane.png";
 import beeechoo from "./portfolio/beeechoo.png";
 import brekrr from "./portfolio/brekrr.png";
-import cholaChariots from "./portfolio/chola-chariots.png";
+import saveiy from "./portfolio/saveiy.png";
 import scraptocash from "./portfolio/scraptocash.png";
 import sds from "./portfolio/sds.png";
 import teleEssi from "./portfolio/tele-essi.png";
@@ -60,13 +59,12 @@ export const portfolioImages = {
 
   // professional projects
   brekrr,
-  aamdhane,
-  cholaChariots,
   teleEssi,
   usq,
   beeechoo,
   scraptocash,
   sds,
+  saveiy,
 };
 
 export const homeImages = {

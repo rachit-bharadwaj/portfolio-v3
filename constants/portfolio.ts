@@ -41,14 +41,13 @@ const {
   gitcon,
 
   // professional projects
-  aamdhane,
-  cholaChariots,
   teleEssi,
   brekrr,
   usq,
   beeechoo,
   scraptocash,
   sds,
+  saveiy,
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
@@ -480,6 +479,47 @@ export const personalProjects: ProjectsProps[] = [
 
 export const professionalProjects: ProjectsProps[] = [
   {
+    title: "Saveiy",
+    category: "Mobile",
+    subtitle: "Subscription Management Platform",
+    description:
+      "A modern subscription management platform that helps users track their subscriptions and manage their finances.",
+    image: saveiy,
+    client: "Canaco",
+    technologies: [
+      {
+        id: 1,
+        icon: reactNative,
+        name: "React Native",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: expo,
+        name: "Expo",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: nativewind,
+        name: "NativeWind",
+      },
+      {
+        id: 6,
+        icon: typescript,
+        name: "TypeScript",
+      },
+    ],
+  },
+  {
     title: "Brekrr",
     category: "Mobile",
     subtitle: "Social networking app",
@@ -703,75 +743,6 @@ export const professionalProjects: ProjectsProps[] = [
       },
       {
         id: 5,
-        icon: postgres,
-        name: "PostgreSQL",
-      },
-    ],
-  },
-  {
-    title: "Aamdhane",
-    category: "Web & Mobile",
-    subtitle: "Job matching platform",
-    description:
-      "AamDhanE is a blue-collar job match-making and workforce management platform.",
-    image: aamdhane,
-    link: "https://aamdhane.com",
-    client: "ZeddLabz",
-    technologies: [
-      {
-        id: 1,
-        icon: reactJs,
-        name: "React.js",
-      },
-      {
-        id: 2,
-        icon: node,
-        name: "Node.js",
-      },
-      {
-        id: 3,
-        icon: mongoDB,
-        name: "MongoDB",
-      },
-      {
-        id: 4,
-        icon: tailwind,
-        name: "Tailwind CSS",
-      },
-      {
-        id: 5,
-        icon: postgres,
-        name: "PostgreSQL",
-      },
-    ],
-  },
-  {
-    title: "Chola Chariots",
-    category: "Web",
-    subtitle: "Ride booking app",
-    description:
-      "Chola Chariots is an on-demand ride booking app for the Chola community. It allows users to book rides and offer rides for others to book.",
-    image: cholaChariots,
-    link: "https://play.google.com/store/apps/details?id=com.chola.rides",
-    client: "ZeddLabz",
-    technologies: [
-      {
-        id: 1,
-        icon: reactJs,
-        name: "React.js",
-      },
-      {
-        id: 2,
-        icon: node,
-        name: "Node.js",
-      },
-      {
-        id: 3,
-        icon: tailwind,
-        name: "Tailwind CSS",
-      },
-      {
-        id: 4,
         icon: postgres,
         name: "PostgreSQL",
       },
