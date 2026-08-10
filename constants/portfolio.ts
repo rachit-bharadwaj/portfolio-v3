@@ -22,6 +22,7 @@ const {
   typescript,
   electron,
   fltk,
+  revine,
 } = homeIcons;
 
 const {
@@ -37,6 +38,7 @@ const {
   aabuilder,
   tsBackendStarter,
   miniCRM,
+  gitcon,
 
   // professional projects
   aamdhane,
@@ -50,6 +52,37 @@ const {
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
+  {
+    title: "Gitcon",
+    category: "Web",
+    subtitle: "GitHub Analytical Dashboard",
+    description:
+      "A premium, GitHub analytical dashboard built with Revine. Gitcon visualizes coding rhythms, productivity hours, streaks, and repository momentum in a sleek, informative interface.",
+    image: gitcon,
+    github: "https://github.com/infornics/gitcon",
+    technologies: [
+      {
+        id: 0,
+        icon: revine,
+        name: "Revine",
+      },
+      {
+        id: 1,
+        icon: reactJs,
+        name: "React.js",
+      },
+      {
+        id: 2,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 3,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
   {
     title: "AABuilder",
     category: "Desktop",

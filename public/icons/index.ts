@@ -27,6 +27,7 @@ import python from "./home/python.svg";
 import reactNative from "./home/react-native.svg";
 import react from "./home/react.svg";
 import redux from "./home/redux.svg";
+import revine from "./home/revine.png";
 import rust from "./home/rust.svg";
 import socketIO from "./home/socketio.svg";
 import tailwind from "./home/tailwind.svg";
@@ -34,6 +35,7 @@ import typescript from "./home/typescript.svg";
 import zustand from "./home/zustand.webp";
 
 export const homeIcons = {
+  revine,
   next,
   react,
   aws,
