@@ -48,6 +48,7 @@ const {
   scraptocash,
   sds,
   saveiy,
+  pillPointer,
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
@@ -516,6 +517,52 @@ export const professionalProjects: ProjectsProps[] = [
         id: 6,
         icon: typescript,
         name: "TypeScript",
+      },
+    ],
+  },
+  {
+    title: "Pill Pointer",
+    category: "Web & Mobile",
+    subtitle: "A medicine locator & management platform",
+    description:
+      "PillPointer helps you find medicine availability at nearby pharmacies in real-time and never miss your dose.",
+    image: pillPointer,
+    client: "Canaco",
+    technologies: [
+      {
+        id: 1,
+        icon: reactNative,
+        name: "React Native",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: expo,
+        name: "Expo",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: nativewind,
+        name: "NativeWind",
+      },
+      {
+        id: 6,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 7,
+        icon: next,
+        name: "Next.js",
       },
     ],
   },

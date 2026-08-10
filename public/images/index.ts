@@ -23,6 +23,7 @@ import weatherApp from "./portfolio/weather.webp";
 // portfolio --- professional projects
 import beeechoo from "./portfolio/beeechoo.png";
 import brekrr from "./portfolio/brekrr.png";
+import pillPointer from "./portfolio/pillpointer.png";
 import saveiy from "./portfolio/saveiy.png";
 import scraptocash from "./portfolio/scraptocash.png";
 import sds from "./portfolio/sds.png";
@@ -65,6 +66,7 @@ export const portfolioImages = {
   scraptocash,
   sds,
   saveiy,
+  pillPointer,
 };
 
 export const homeImages = {
