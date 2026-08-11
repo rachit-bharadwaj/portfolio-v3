@@ -19,6 +19,7 @@ import tsBackendStarter from "./portfolio/ts-backend-starter.png";
 import vbspu2 from "./portfolio/vbspu2.webp";
 import weatherAppMobile from "./portfolio/weather-app-mobile.jpg";
 import weatherApp from "./portfolio/weather.webp";
+import revineWebsite from "./portfolio/revine.png"
 
 // portfolio --- professional projects
 import beeechoo from "./portfolio/beeechoo.png";
@@ -58,6 +59,7 @@ export const portfolioImages = {
   tsBackendStarter,
   miniCRM,
   gitcon,
+  revineWebsite,
 
   // professional projects
   brekrr,

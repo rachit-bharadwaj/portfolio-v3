@@ -23,6 +23,7 @@ const {
   electron,
   fltk,
   revine,
+  vite,
 } = homeIcons;
 
 const {
@@ -39,6 +40,7 @@ const {
   tsBackendStarter,
   miniCRM,
   gitcon,
+  revineWebsite,
 
   // professional projects
   teleEssi,
@@ -60,6 +62,7 @@ export const personalProjects: ProjectsProps[] = [
     description:
       "A premium, GitHub analytical dashboard built with Revine. Gitcon visualizes coding rhythms, productivity hours, streaks, and repository momentum in a sleek, informative interface.",
     image: gitcon,
+    link: "https://gitcon.infornics.com",
     github: "https://github.com/infornics/gitcon",
     technologies: [
       {
@@ -81,6 +84,38 @@ export const personalProjects: ProjectsProps[] = [
         id: 3,
         icon: tailwind,
         name: "Tailwind CSS",
+      },
+    ],
+  },
+  {
+    title: "Revine",
+    category: "Web",
+    subtitle: "React Framework for web",
+    description:
+      "Revine is a React framework for building web applications with an emphasis on performance and developer experience. It is lighter, faster, and less opinionated than other frameworks",
+    image: revineWebsite,
+    link: "https://revine.infornics.com",
+    github: "https://github.com/infornics/revine",
+    technologies: [
+      {
+        id: 0,
+        icon: vite,
+        name: "Vite",
+      },
+      {
+        id: 1,
+        icon: reactJs,
+        name: "React.js",
+      },
+      {
+        id: 2,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 3,
+        icon: javascript,
+        name: "JavaScript",
       },
     ],
   },
