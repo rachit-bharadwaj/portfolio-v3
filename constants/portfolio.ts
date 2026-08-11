@@ -41,6 +41,7 @@ const {
   miniCRM,
   gitcon,
   revineWebsite,
+  mdgo,
 
   // professional projects
   teleEssi,
@@ -52,10 +53,42 @@ const {
   saveiy,
   pillPointer,
   globallyEvisas,
-  fintech
+  fintech,
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
+  {
+    title: "MDgo",
+    category: "Web",
+    subtitle: "Markdown Editor",
+    description:
+      "MDgo is a premium, high-performance Markdown editor and document-sharing platform designed for speed, beauty, and professional documentation workflows.",
+    image: mdgo,
+    link: "https://mdgo.infornics.com",
+    github: "https://github.com/infornics/mdgo",
+    technologies: [
+      {
+        id: 0,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 1,
+        icon: reactJs,
+        name: "React.js",
+      },
+      {
+        id: 2,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 3,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
   {
     title: "Gitcon",
     category: "Web",
