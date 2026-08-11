@@ -54,6 +54,7 @@ const {
   pillPointer,
   globallyEvisas,
   fintech,
+  rapl,
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
@@ -678,6 +679,33 @@ export const professionalProjects: ProjectsProps[] = [
     ],
   },
   {
+    title: "RA Pvt. Ltd. Website",
+    category: "Web",
+    subtitle: "Property builder website UI",
+    description:
+      "A frontend website for property builders for Ramlal Associates Pvt. Ltd. which showcase their projects and services.",
+    image: rapl,
+    client: "Infornics",
+    link: "https://ramlalassociates.demo.infornics.com",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 3,
+        icon: typescript,
+        name: "TypeScript",
+      },
+    ],
+  },
+  {
     title: "Globally eVisas",
     category: "Web",
     subtitle: "Visa application platform",
@@ -685,6 +713,7 @@ export const professionalProjects: ProjectsProps[] = [
       "Globally eVisas is a visa application platform that helps users apply for visas for India. It helps to get the Indian Evisa online for several Foreign Nationals across the planet in straightforward steps.",
     image: globallyEvisas,
     client: "Infornics",
+    link: "https://globallyevisas.com",
     technologies: [
       {
         id: 1,

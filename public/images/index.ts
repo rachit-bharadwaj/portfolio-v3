@@ -28,6 +28,7 @@ import brekrr from "./portfolio/brekrr.png";
 import fintech from "./portfolio/fintech.png";
 import globallyEvisas from "./portfolio/globallyEvisas.png";
 import pillPointer from "./portfolio/pillpointer.png";
+import rapl from "./portfolio/rapl.png";
 import saveiy from "./portfolio/saveiy.png";
 import scraptocash from "./portfolio/scraptocash.png";
 import sds from "./portfolio/sds.png";
@@ -75,6 +76,7 @@ export const portfolioImages = {
   pillPointer,
   globallyEvisas,
   fintech,
+  rapl,
 };
 
 export const homeImages = {
