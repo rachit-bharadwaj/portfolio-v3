@@ -49,6 +49,7 @@ const {
   sds,
   saveiy,
   pillPointer,
+  globallyEvisas,
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
@@ -563,6 +564,47 @@ export const professionalProjects: ProjectsProps[] = [
         id: 7,
         icon: next,
         name: "Next.js",
+      },
+    ],
+  },
+  {
+    title: "Globally eVisas",
+    category: "Web",
+    subtitle: "Visa application platform",
+    description:
+      "Globally eVisas is a visa application platform that helps users apply for visas for India. It helps to get the Indian Evisa online for several Foreign Nationals across the planet in straightforward steps.",
+    image: globallyEvisas,
+    client: "Infornics",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: express,
+        name: "Express.js",
+      },
+      {
+        id: 3,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 5,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 6,
+        icon: mongoDB,
+        name: "MongoDB",
       },
     ],
   },
