@@ -31,6 +31,7 @@ import scraptocash from "./portfolio/scraptocash.png";
 import sds from "./portfolio/sds.png";
 import teleEssi from "./portfolio/tele-essi.png";
 import usq from "./portfolio/usq.png";
+import fintech from "./portfolio/fintech.png"
 
 // blogs
 import asyncflowAndEventloop from "./blogs/asyncflow-and-eventloop.png";
@@ -71,6 +72,7 @@ export const portfolioImages = {
   saveiy,
   pillPointer,
   globallyEvisas,
+  fintech
 };
 
 export const homeImages = {

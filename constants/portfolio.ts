@@ -52,6 +52,7 @@ const {
   saveiy,
   pillPointer,
   globallyEvisas,
+  fintech
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
@@ -599,6 +600,47 @@ export const professionalProjects: ProjectsProps[] = [
         id: 7,
         icon: next,
         name: "Next.js",
+      },
+    ],
+  },
+  {
+    title: "Fintech Project",
+    category: "Web",
+    subtitle: "Fintech Web App",
+    description:
+      "A fintech web application that helps users compare loans from top banks and financial institutions, ensuring you get the best interest rates and terms.",
+    image: fintech,
+    client: "Canaco",
+    technologies: [
+      {
+        id: 1,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 2,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 3,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+      {
+        id: 4,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 6,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 7,
+        icon: express,
+        name: "Express.js",
       },
     ],
   },
