@@ -679,7 +679,7 @@ export const professionalProjects: ProjectsProps[] = [
     ],
   },
   {
-    title: "RA Pvt. Ltd. Website",
+    title: "Ramlal Associates",
     category: "Web",
     subtitle: "Property builder website UI",
     description:
