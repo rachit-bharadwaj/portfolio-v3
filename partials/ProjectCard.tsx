@@ -102,11 +102,11 @@ export default function ProjectCard({
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md transition-all animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 bg-black/85 backdrop-blur-md transition-all animate-fadeIn"
           onClick={() => setIsOpen(false)}
         >
           <div
-            className="relative w-[95vw] h-[95vh] flex flex-col items-center justify-between bg-[#18181b] border border-gray-800 p-3 sm:p-4 rounded-2xl shadow-2xl overflow-hidden"
+            className="relative h-[92vh] max-w-[95vw] w-fit flex flex-col items-center justify-between bg-[#18181b] border border-gray-800 p-3 sm:p-4 rounded-2xl shadow-2xl overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -117,17 +117,17 @@ export default function ProjectCard({
               <IoClose className="text-2xl" />
             </button>
 
-            <div className="w-full flex-1 flex flex-col items-center gap-2 overflow-hidden">
-              <h3 className="text-base sm:text-lg font-semibold text-gray-200 shrink-0">
+            <div className="w-full flex-1 flex flex-col items-center gap-2 overflow-hidden min-h-0">
+              <h3 className="text-base sm:text-lg font-semibold text-gray-200 shrink-0 px-8">
                 {title}
               </h3>
-              <div className="relative w-full flex-1 flex justify-center items-center overflow-hidden rounded-xl">
+              <div className="relative w-fit h-full flex-1 flex justify-center items-center overflow-hidden rounded-xl min-h-0">
                 <Image
                   src={image}
                   alt={title}
                   width={1920}
                   height={1080}
-                  className="w-full h-full object-contain rounded-xl"
+                  className="h-full w-auto max-w-full object-contain rounded-xl"
                 />
               </div>
             </div>
