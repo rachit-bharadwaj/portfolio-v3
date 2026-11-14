@@ -19,9 +19,9 @@ export const navItems: NavItem[] = [
     href: "/blogs",
     Icon: Podcast,
   },
-  // {
-  //   name: "DSA",
-  //   href: "/dsa",
-  //   Icon: Code,
-  // },
+  {
+    name: "DSA",
+    href: "/dsa",
+    Icon: Code,
+  },
 ];
