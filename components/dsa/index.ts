@@ -5,3 +5,4 @@ export { default as SearchDSA } from "./SearchDSA";
 export { default as CategoryFilter } from "./CategoryFilter";
 export { default as DifficultyFilter } from "./DifficultyFilter";
 export { default as ProblemGrid } from "./ProblemGrid";
+export { default as DSASkeleton } from "./DSASkeleton";

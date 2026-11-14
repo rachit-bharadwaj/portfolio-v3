@@ -3,22 +3,18 @@
 import {
   CategoryFilter,
   DifficultyFilter,
+  DSASkeleton,
   ProblemGrid,
   SearchDSA,
 } from "@/components/dsa";
 import { DSAProvider, useDSAContext } from "@/contexts/DSAContext";
-import { AlertCircle, Loader2 } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 
 function DSAContent() {
   const { filteredProblems, isLoading, error } = useDSAContext();
 
   if (isLoading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20">
-        <Loader2 className="w-12 h-12 text-purplish animate-spin mb-4" />
-        <p className="text-gray-400">Loading problems from GitHub...</p>
-      </div>
-    );
+    return <DSASkeleton />;
   }
 
   if (error) {
