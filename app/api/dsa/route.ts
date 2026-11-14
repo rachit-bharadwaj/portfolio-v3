@@ -1,4 +1,6 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+
+export const dynamic = "force-dynamic";
 
 const GITHUB_REPO = "rachit-bharadwaj/DSA";
 const GITHUB_API_BASE = "https://api.github.com";
@@ -308,7 +310,7 @@ async function fetchProblems(): Promise<any[]> {
   }
 }
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
     const forceRefresh = searchParams.get("refresh") === "true";

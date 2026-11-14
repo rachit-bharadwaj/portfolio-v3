@@ -28,7 +28,7 @@ export default function ProblemPage({ params }: ProblemPageProps) {
 
     async function fetchProblem() {
       try {
-        const response = await fetch(`/api/dsa?t=${Date.now()}`);
+        const response = await fetch("/api/dsa");
         if (!response.ok) {
           const errorData = await response.json().catch(() => ({}));
           throw new Error(errorData.message || errorData.error || "Failed to fetch problems");

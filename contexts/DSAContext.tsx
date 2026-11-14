@@ -39,9 +39,7 @@ export function DSAProvider({ children }: { children: ReactNode }) {
         setIsBackgroundLoading(false);
         setError(null);
 
-        const response = await fetch(`/api/dsa?stream=true&t=${Date.now()}`, {
-          cache: "no-store",
-        });
+        const response = await fetch("/api/dsa?stream=true");
 
         if (!response.ok) {
           const data = await response.json().catch(() => ({}));
