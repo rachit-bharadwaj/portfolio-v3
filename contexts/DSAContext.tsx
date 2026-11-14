@@ -10,6 +10,7 @@ type DSAContextType = {
   selectedCategory: string | null;
   selectedDifficulty: string | null;
   isLoading: boolean;
+  isBackgroundLoading: boolean;
   error: string | null;
   setSearchQuery: (query: string) => void;
   setSelectedCategory: (category: string | null) => void;
@@ -25,47 +26,125 @@ export function DSAProvider({ children }: { children: ReactNode }) {
   const [allProblems, setAllProblems] = useState<DSAProblem[]>([]);
   const [filteredProblems, setFilteredProblems] = useState<DSAProblem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isBackgroundLoading, setIsBackgroundLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch problems from API
+  // Fetch problems from API with progressive streaming
   useEffect(() => {
+    let isCancelled = false;
+
     async function fetchProblems() {
       try {
         setIsLoading(true);
+        setIsBackgroundLoading(false);
         setError(null);
-        // Add timestamp to prevent browser caching
-        const response = await fetch(`/api/dsa?t=${Date.now()}`, {
+
+        const response = await fetch(`/api/dsa?stream=true&t=${Date.now()}`, {
           cache: "no-store",
         });
-        const data = await response.json();
-        
+
         if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
           throw new Error(data.message || data.error || "Failed to fetch problems");
         }
-        
-        // Check if response contains error
-        if (data.error) {
-          throw new Error(data.message || data.error);
+
+        const contentType = response.headers.get("content-type") || "";
+
+        // If response is standard JSON (e.g. from cache or non-streaming endpoint)
+        if (contentType.includes("application/json")) {
+          const data = await response.json();
+          if (data.error) throw new Error(data.message || data.error);
+          if (!isCancelled) {
+            setAllProblems(data);
+            setFilteredProblems(data);
+            setIsLoading(false);
+          }
+          return;
         }
-        
-        setAllProblems(data);
-        setFilteredProblems(data);
+
+        // Handle SSE streaming
+        if (!response.body) {
+          throw new Error("No response body available for stream");
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let accumulated: DSAProblem[] = [];
+        let hasShownInitial = false;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split("\n\n");
+          buffer = lines.pop() || "";
+
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed.startsWith("data: ")) continue;
+
+            const payloadStr = trimmed.slice(6);
+            try {
+              const event = JSON.parse(payloadStr);
+
+              if (event.type === "batch" && Array.isArray(event.problems)) {
+                accumulated = [...accumulated, ...event.problems];
+
+                if (!isCancelled) {
+                  setAllProblems([...accumulated]);
+                  // Once first batch arrives, dismiss skeleton and enable background loading flag
+                  if (!hasShownInitial && accumulated.length > 0) {
+                    hasShownInitial = true;
+                    setIsLoading(false);
+                    setIsBackgroundLoading(true);
+                  }
+                }
+              } else if (event.type === "done") {
+                if (!isCancelled) {
+                  setIsBackgroundLoading(false);
+                  setIsLoading(false);
+                }
+              } else if (event.type === "error") {
+                throw new Error(event.message || "Failed during streaming");
+              }
+            } catch (jsonErr) {
+              console.error("Error parsing stream chunk:", jsonErr);
+            }
+          }
+        }
+
+        if (!isCancelled) {
+          setIsLoading(false);
+          setIsBackgroundLoading(false);
+        }
       } catch (err) {
         console.error("Error fetching DSA problems:", err);
-        const errorMessage = err instanceof Error ? err.message : "Failed to load problems";
-        if (errorMessage.includes("rate limit")) {
-          setError("GitHub API rate limit exceeded. Please wait a moment and refresh, or contact the administrator to add a GitHub token.");
-        } else {
-          setError("Failed to load problems. Please try again later.");
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to load problems";
+        if (!isCancelled) {
+          if (errorMessage.includes("rate limit")) {
+            setError(
+              "GitHub API rate limit exceeded. Please wait a moment and refresh, or contact the administrator to add a GitHub token."
+            );
+          } else {
+            setError("Failed to load problems. Please try again later.");
+          }
         }
-        setAllProblems([]);
-        setFilteredProblems([]);
       } finally {
-        setIsLoading(false);
+        if (!isCancelled) {
+          setIsLoading(false);
+          setIsBackgroundLoading(false);
+        }
       }
     }
 
     fetchProblems();
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   // Update filtered problems when search query, category, or difficulty changes
@@ -139,6 +218,7 @@ export function DSAProvider({ children }: { children: ReactNode }) {
         selectedCategory,
         selectedDifficulty,
         isLoading,
+        isBackgroundLoading,
         error,
         setSearchQuery: handleSearchQueryChange,
         setSelectedCategory: handleCategoryChange,

@@ -8,10 +8,10 @@ import {
   SearchDSA,
 } from "@/components/dsa";
 import { DSAProvider, useDSAContext } from "@/contexts/DSAContext";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Loader2 } from "lucide-react";
 
 function DSAContent() {
-  const { filteredProblems, isLoading, error } = useDSAContext();
+  const { filteredProblems, isLoading, isBackgroundLoading, error } = useDSAContext();
 
   if (isLoading) {
     return <DSASkeleton />;
@@ -36,7 +36,7 @@ function DSAContent() {
       <DifficultyFilter />
 
       {filteredProblems.length > 0 && (
-        <div className="mb-4">
+        <div className="mb-4 flex items-center justify-between">
           <p className="text-sm text-gray-500">
             Showing{" "}
             <span className="text-purplish font-semibold">
@@ -44,6 +44,13 @@ function DSAContent() {
             </span>{" "}
             {filteredProblems.length === 1 ? "problem" : "problems"}
           </p>
+
+          {isBackgroundLoading && (
+            <div className="flex items-center gap-2 text-xs text-gray-400 bg-dark-100/40 border border-gray-700/50 px-3 py-1.5 rounded-full animate-pulse">
+              <Loader2 className="w-3.5 h-3.5 text-purplish animate-spin" />
+              <span>Fetching more problems in background...</span>
+            </div>
+          )}
         </div>
       )}
 

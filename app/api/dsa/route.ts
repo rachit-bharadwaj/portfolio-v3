@@ -310,34 +310,201 @@ async function fetchProblems(): Promise<any[]> {
 
 export async function GET(request: Request) {
   try {
-    // Check for cache-busting query parameter
     const { searchParams } = new URL(request.url);
     const forceRefresh = searchParams.get("refresh") === "true";
-    
+    const streamMode = searchParams.get("stream") === "true";
+
     if (forceRefresh) {
-      // Clear cache and force refresh
       problemsCache = null;
       cacheTimestamp = 0;
     }
-    
+
+    // If cache is valid, return cached results directly
+    if (problemsCache && Date.now() - cacheTimestamp < CACHE_DURATION) {
+      if (streamMode) {
+        const encoder = new TextEncoder();
+        const stream = new ReadableStream({
+          start(controller) {
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({
+                  type: "batch",
+                  problems: problemsCache,
+                })}\n\n`
+              )
+            );
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({
+                  type: "done",
+                  total: problemsCache?.length ?? 0,
+                })}\n\n`
+              )
+            );
+            controller.close();
+          },
+        });
+
+        return new Response(stream, {
+          headers: {
+            "Content-Type": "text/event-stream; charset=utf-8",
+            "Cache-Control": "no-cache, no-transform",
+            Connection: "keep-alive",
+          },
+        });
+      }
+
+      return NextResponse.json(problemsCache, {
+        headers: {
+          "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=7200",
+        },
+      });
+    }
+
+    // Stream mode for real-time progressive loading
+    if (streamMode) {
+      const encoder = new TextEncoder();
+      const stream = new ReadableStream({
+        async start(controller) {
+          try {
+            const accumulatedProblems: any[] = [];
+            let problemId = 1;
+
+            const rootContents = await fetchFromGitHub();
+            const categories = rootContents.filter((item) => item.type === "dir");
+
+            for (const category of categories) {
+              if (category.name === ".git" || category.name === ".github") continue;
+
+              try {
+                const categoryFiles = await fetchFromGitHub(category.path);
+                const codeFiles = categoryFiles.filter(
+                  (file) =>
+                    file.type === "file" &&
+                    /\.(cpp|java|py|js|ts)$/i.test(file.name)
+                );
+
+                const categoryProblems: any[] = [];
+                for (const file of codeFiles) {
+                  try {
+                    const code = await fetchFileContent(file);
+                    const firstLines = code.split("\n").slice(0, 5).join("\n");
+                    console.log(
+                      `[DSA API] Processing ${file.name}, first lines:`,
+                      firstLines
+                    );
+
+                    const title = parseProblemName(file.name);
+                    const language =
+                      file.name.split(".").pop()?.toLowerCase() || "cpp";
+                    const difficulty = extractDifficulty(code, file.name);
+                    const tags = extractTagsFromCode(code, category.name);
+                    const problemUrl = extractProblemUrl(code);
+                    const platform = problemUrl
+                      ? identifyPlatform(problemUrl)
+                      : "GitHub";
+
+                    const problem = {
+                      id: problemId.toString(),
+                      title,
+                      difficulty,
+                      category: category.name,
+                      tags,
+                      description: `**Problem:** ${title}\n\n**Category:** ${category.name}\n\n**Solution:**\n\nThis solution is implemented in ${language.toUpperCase()}.\n\n**Approach:**\n\nCheck the code below for the implementation details.`,
+                      code: code,
+                      language:
+                        language === "cpp"
+                          ? "cpp"
+                          : language === "py"
+                            ? "python"
+                            : language === "java"
+                              ? "java"
+                              : "javascript",
+                      platform: platform,
+                      link: file.html_url,
+                      problemUrl: problemUrl || undefined,
+                    };
+
+                    problemId++;
+                    categoryProblems.push(problem);
+                    accumulatedProblems.push(problem);
+                  } catch (error) {
+                    console.error(`Error processing file ${file.name}:`, error);
+                  }
+                }
+
+                if (categoryProblems.length > 0) {
+                  controller.enqueue(
+                    encoder.encode(
+                      `data: ${JSON.stringify({
+                        type: "batch",
+                        problems: categoryProblems,
+                      })}\n\n`
+                    )
+                  );
+                }
+              } catch (error) {
+                console.error(`Error fetching category ${category.name}:`, error);
+              }
+            }
+
+            problemsCache = accumulatedProblems;
+            cacheTimestamp = Date.now();
+
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({
+                  type: "done",
+                  total: accumulatedProblems.length,
+                })}\n\n`
+              )
+            );
+            controller.close();
+          } catch (streamError) {
+            console.error("Stream processing error:", streamError);
+            controller.enqueue(
+              encoder.encode(
+                `data: ${JSON.stringify({
+                  type: "error",
+                  message:
+                    streamError instanceof Error
+                      ? streamError.message
+                      : "Failed to fetch problems",
+                })}\n\n`
+              )
+            );
+            controller.close();
+          }
+        },
+      });
+
+      return new Response(stream, {
+        headers: {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          Connection: "keep-alive",
+        },
+      });
+    }
+
     const problems = await fetchProblems();
     return NextResponse.json(problems, {
       headers: {
-        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=7200", // 1 hour cache
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=7200",
       },
     });
   } catch (error) {
     console.error("API Error:", error);
-    
-    // Return more specific error message
-    const errorMessage = error instanceof Error ? error.message : "Failed to fetch DSA problems";
-    
+
+    const errorMessage =
+      error instanceof Error ? error.message : "Failed to fetch DSA problems";
+
     return NextResponse.json(
-      { 
+      {
         error: errorMessage,
-        message: errorMessage.includes("rate limit") 
+        message: errorMessage.includes("rate limit")
           ? "GitHub API rate limit exceeded. Please add GITHUB_TOKEN environment variable or wait before retrying."
-          : "Failed to fetch DSA problems"
+          : "Failed to fetch DSA problems",
       },
       { status: 500 }
     );
