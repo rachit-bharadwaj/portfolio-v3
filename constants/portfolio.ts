@@ -731,19 +731,14 @@ export const professionalProjects: ProjectsProps[] = [
         name: "Tailwind CSS",
       },
       {
-        id: 6,
+        id: 5,
         icon: typescript,
         name: "TypeScript",
       },
       {
-        id: 7,
+        id: 6,
         icon: express,
         name: "Express.js",
-      },
-      {
-        id: 8,
-        icon: mongoDB,
-        name: "MongoDB",
       },
     ],
   },
