@@ -27,6 +27,7 @@ import beeechoo from "./portfolio/beeechoo.png";
 import brekrr from "./portfolio/brekrr.png";
 import fintech from "./portfolio/fintech.png";
 import globallyEvisas from "./portfolio/globallyEvisas.png";
+import nextevent from "./portfolio/nextevent.png";
 import pillPointer from "./portfolio/pillpointer.png";
 import rapl from "./portfolio/rapl.png";
 import saveiy from "./portfolio/saveiy.png";
@@ -77,6 +78,7 @@ export const portfolioImages = {
   globallyEvisas,
   fintech,
   rapl,
+  nextevent,
 };
 
 export const homeImages = {

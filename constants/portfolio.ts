@@ -55,6 +55,7 @@ const {
   globallyEvisas,
   fintech,
   rapl,
+  nextevent,
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
@@ -551,6 +552,58 @@ export const personalProjects: ProjectsProps[] = [
 
 export const professionalProjects: ProjectsProps[] = [
   {
+    title: "NextEvent",
+    category: "Mobile & Web",
+    subtitle: "Venue & Event Management Platform",
+    description:
+      "A modern event management platform that helps organizers to manage their events and venues and connect with their customers.",
+    image: nextevent,
+    link: "https://nexteventapp.in",
+    client: "Canaco",
+    technologies: [
+      {
+        id: 1,
+        icon: reactNative,
+        name: "React Native",
+      },
+      {
+        id: 2,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 3,
+        icon: node,
+        name: "Node.js",
+      },
+      {
+        id: 4,
+        icon: expo,
+        name: "Expo",
+      },
+      {
+        id: 5,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+      {
+        id: 6,
+        icon: nativewind,
+        name: "NativeWind",
+      },
+      {
+        id: 7,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 8,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
+    ],
+  },
+  {
     title: "Saveiy",
     category: "Mobile",
     subtitle: "Subscription Management Platform",
@@ -589,6 +642,11 @@ export const professionalProjects: ProjectsProps[] = [
         icon: typescript,
         name: "TypeScript",
       },
+      {
+        id: 7,
+        icon: mongoDB,
+        name: "MongoDB",
+      },
     ],
   },
   {
@@ -598,6 +656,7 @@ export const professionalProjects: ProjectsProps[] = [
     description:
       "PillPointer helps you find medicine availability at nearby pharmacies in real-time and never miss your dose.",
     image: pillPointer,
+    link: "https://pillpointer.in",
     client: "Canaco",
     technologies: [
       {
@@ -634,6 +693,11 @@ export const professionalProjects: ProjectsProps[] = [
         id: 7,
         icon: next,
         name: "Next.js",
+      },
+      {
+        id: 8,
+        icon: mongoDB,
+        name: "MongoDB",
       },
     ],
   },
@@ -675,6 +739,11 @@ export const professionalProjects: ProjectsProps[] = [
         id: 7,
         icon: express,
         name: "Express.js",
+      },
+      {
+        id: 8,
+        icon: mongoDB,
+        name: "MongoDB",
       },
     ],
   },
