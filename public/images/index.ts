@@ -8,6 +8,7 @@ import me3 from "./common/me.jpg";
 // portfolio --- personal projects
 import aabuilder from "./portfolio/aabuilder.png";
 import chatox from "./portfolio/chatox.webp";
+import clario from "./portfolio/clario.png";
 import devog from "./portfolio/devog.webp";
 import gitcon from "./portfolio/gitcon.png";
 import harbor from "./portfolio/harbor.png";
@@ -65,6 +66,7 @@ export const portfolioImages = {
   gitcon,
   revineWebsite,
   mdgo,
+  clario,
 
   // professional projects
   brekrr,

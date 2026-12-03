@@ -42,6 +42,7 @@ const {
   gitcon,
   revineWebsite,
   mdgo,
+  clario,
 
   // professional projects
   teleEssi,
@@ -59,6 +60,38 @@ const {
 } = portfolioImages;
 
 export const personalProjects: ProjectsProps[] = [
+  {
+    title: "Clario",
+    category: "Web",
+    subtitle: "ADAS Validation & Telemetry platform",
+    description:
+      "System-level ADAS validation & telemetry platform with HIL/SIL/Real-World coverage matrices, Recharts KPIs, and synced Camera + BEV Radar + 3D investigation.",
+    image: clario,
+    link: "https://clario.rachitbharadwaj.in",
+    github: "https://github.com/rachit-bharadwaj/clario",
+    technologies: [
+      {
+        id: 0,
+        icon: next,
+        name: "Next.js",
+      },
+      {
+        id: 1,
+        icon: reactJs,
+        name: "React.js",
+      },
+      {
+        id: 2,
+        icon: typescript,
+        name: "TypeScript",
+      },
+      {
+        id: 3,
+        icon: tailwind,
+        name: "Tailwind CSS",
+      },
+    ],
+  },
   {
     title: "MDgo",
     category: "Web",
