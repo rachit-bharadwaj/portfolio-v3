@@ -32,6 +32,7 @@ import revine from "./home/revine.png";
 import rust from "./home/rust.svg";
 import socketIO from "./home/socketio.svg";
 import tailwind from "./home/tailwind.svg";
+import threeJs from "./home/threejs.svg";
 import typescript from "./home/typescript.svg";
 import vite from "./home/vite.svg";
 import zustand from "./home/zustand.webp";
@@ -40,6 +41,7 @@ export const homeIcons = {
   revine,
   vite,
   next,
+  threeJs,
   react,
   aws,
   c,

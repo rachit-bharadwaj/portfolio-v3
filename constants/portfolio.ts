@@ -24,6 +24,7 @@ const {
   electron,
   fltk,
   revine,
+  threeJs,
   vite,
 } = homeIcons;
 
@@ -110,6 +111,11 @@ export const personalProjects: ProjectsProps[] = [
         id: 7,
         icon: mongoDB,
         name: "Mongo DB",
+      },
+      {
+        id: 8,
+        icon: threeJs,
+        name: "Three.js",
       },
     ],
   },
