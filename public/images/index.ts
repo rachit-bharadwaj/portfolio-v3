@@ -3,7 +3,7 @@ import me2 from "./common/me.png";
 
 import me from "./home/me.png";
 
-import me3 from "./common/me.jpg";
+import me3 from "./common/me.jpeg";
 
 // portfolio --- personal projects
 import aabuilder from "./portfolio/aabuilder.png";
