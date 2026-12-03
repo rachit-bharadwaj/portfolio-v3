@@ -18,6 +18,7 @@ import javascript from "./home/javascript.svg";
 import mongoDB from "./home/mongodb.svg";
 import mongoose from "./home/mongoose.svg";
 import nativewind from "./home/nativewind.svg";
+import nestJs from "./home/nest.svg";
 import next from "./home/next.svg";
 import node from "./home/node.svg";
 import postgres from "./home/postgres.svg";
@@ -49,6 +50,7 @@ export const homeIcons = {
   fltk,
   cpp,
   docker,
+  nestJs,
   express,
   git,
   javascript,
